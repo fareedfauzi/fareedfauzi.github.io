@@ -93,35 +93,15 @@ nav a:hover, .section-heading a:hover, footer a:hover { color: var(--white); }
 h1 { margin-block: 16px 18px; font-size: clamp(3.15rem, 6.35vw, 6rem); line-height: 1.04; letter-spacing: -.062em; font-weight: 800; }
 h1 span { color: var(--pale); background: linear-gradient(145deg, #dfd4ff, var(--lavender)); background-clip: text; -webkit-text-fill-color: transparent; }
 .intro { max-width: 410px; color: var(--pale); font-size: 1.06rem; line-height: 1.75; }
-.blog-panel, .project, .post-list {
+.blog-panel, .post-list {
   border: 1px solid var(--line);
   background: linear-gradient(145deg, rgb(90 59 140 / 20%), rgb(42 30 77 / 18%));
   backdrop-filter: blur(16px);
   box-shadow: inset 0 1px rgb(255 255 255 / 5%), 0 18px 48px rgb(0 0 0 / 16%);
 }
 
-.projects { padding-block: 22px 60px; }
 .section-heading { margin-bottom: 21px; }
 h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.045em; }
-.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.project-grid article { min-width: 0; }
-
-.project {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  height: 100%;
-  padding: 21px;
-  border-radius: 16px;
-  transition: background-color 160ms ease, border-color 160ms ease;
-}
-
-.project:hover { background-color: var(--indigo); border-color: var(--lavender); }
-.project-top { display: flex; width: 100%; align-items: center; justify-content: space-between; color: var(--pale); }
-.project-icon { display: grid; place-items: center; min-width: 38px; height: 38px; border: 1px solid var(--line); background: var(--indigo); border-radius: 9px; font: 600 .86rem var(--mono); }
-h3 { margin-top: 16px; font-size: 1.07rem; }
-.project p { margin: 8px 0 17px; color: var(--pale); font-size: .87rem; line-height: 1.65; }
-.tag { margin-top: auto; padding: 5px 9px; background: rgb(139 124 199 / 11%); color: var(--pale); border-radius: 6px; font: .68rem var(--mono); }
 .site-footer { padding-block: 23px; border-top: 1px solid var(--line); }
 
 @media (max-width: 680px) {
@@ -130,8 +110,6 @@ h3 { margin-top: 16px; font-size: 1.07rem; }
   nav { gap: 14px; }
   .hero { padding-block: 58px 38px; }
   .blog-layout { grid-template-columns: 1fr; padding-bottom: 24px; }
-  .project-grid { grid-template-columns: 1fr; }
-  .projects { padding-bottom: 40px; }
 }
 
 .post-list {
@@ -150,7 +128,7 @@ h3 { margin-top: 16px; font-size: 1.07rem; }
   border-radius: 8px;
 }
 .post-row:hover { background: rgb(90 59 140 / 22%); }
-.post-row h3 { margin-top: 6px; line-height: 1.45; }
+.post-row h3 { margin-top: 6px; font-size: 1.07rem; line-height: 1.45; }
 .post-row > span { color: var(--pale); }
 .post-meta { color: var(--pale); font: 500 .72rem/1.6 var(--mono); }
 .post-meta span { padding-inline: .25em; }
