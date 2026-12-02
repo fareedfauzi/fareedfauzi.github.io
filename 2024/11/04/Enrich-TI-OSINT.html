@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0B1D">
+  <meta name="description" content="Cheatsheet: Enrich Threat Information via OSINT tools">
+  <title>Cheatsheet: Enrich Threat Information via OSINT tools | 0xFF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" width="40" height="40" alt=""> Fareed Fauzi</a>
+    <nav aria-label="Main navigation">
+      <a href="/#posts">Posts</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/about.html">About</a>
+      <a href="/#projects">Projects</a>
+      <a class="profile-link" href="https://github.com/fareedfauzi">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap reading">
+    <article class="reading-content">
+      <a class="back-link" href="/archive.html"><span aria-hidden="true">←</span> Archive</a>
+      <header class="article-header">
+        <p class="post-meta"><time datetime="2024-11-04">Nov 4, 2024</time> <span aria-hidden="true">·</span> Threat Intelligence</p>
+        <h1>Cheatsheet: Enrich Threat Information via OSINT tools</h1>
+      </header>
+
+      <div class="prose"><p>Hi hi! So, this is another cheat sheet for security analysts and researchers which often rely on OSINT (Open Source Intelligence) tools to investigate malware samples and gather actionable insights about potential threats. These tools provide information on malware samples, network communications, domain and IP reputation, as well as any related indicators of compromise (IOCs). This guide will help you to get more information for your threat intelligence needs.</p>
+
+<h1 id="malware-sample">Malware Sample</h1>
+
+<table>
+<thead>
+<tr>
+  <th>Tool</th>
+  <th>File Hash</th>
+  <th>Upload</th>
+  <th>Detection</th>
+  <th>File Path</th>
+  <th>File Names</th>
+  <th>Similarity</th>
+  <th>Download</th>
+  <th>Cmd Line</th>
+  <th>Details</th>
+  <th>String/Int</th>
+  <th>Bytes</th>
+  <th>Relation</th>
+  <th>Behavior</th>
+  <th>Network</th>
+  <th>YARA</th>
+  <th>New</th>
+  <th>PCAP</th>
+  <th>Mem Dump</th>
+  <th>S'box</th>
+  <th>MultiAV</th>
+  <th>Src Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.virustotal.com/gui/home/search" rel="noopener noreferrer">VirusTotal</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟡</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://s.threatbook.com/" rel="noopener noreferrer">Threatbook</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟡</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://tria.ge/" rel="noopener noreferrer">Tri.age</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://app.any.run/submissions" rel="noopener noreferrer">Any.Run</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.hybrid-analysis.com/" rel="noopener noreferrer">HybridAnalysis</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟡</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.joesandbox.com/" rel="noopener noreferrer">Joe Sandbox</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://opentip.kaspersky.com/" rel="noopener noreferrer">OpenTIP</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟡</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟡</td>
+  <td>🟢</td>
+  <td>🟡</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.filescan.io/" rel="noopener noreferrer">Filescan</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://virusscan.jotti.org/en-US/search/hash" rel="noopener noreferrer">Jotti</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://otx.alienvault.com/" rel="noopener noreferrer">AlienVault</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://threatfox.abuse.ch/browse/" rel="noopener noreferrer">ThreatFox</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://talosintelligence.com/" rel="noopener noreferrer">Talos Intel</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://exchange.xforce.ibmcloud.com/" rel="noopener noreferrer">X-Force</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://malshare.com/" rel="noopener noreferrer">Malshare</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.threatminer.org/" rel="noopener noreferrer">ThreatMiner</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://ti.qianxin.com/" rel="noopener noreferrer">Qianxin</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/search/advanced" rel="noopener noreferrer">GH Search</a> or <a href="https://grep.app/" rel="noopener noreferrer">grep.app</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://www.google.com/" rel="noopener noreferrer">Google</a> / <a href="https://x.com/search-advanced?lang=en" rel="noopener noreferrer">X</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://bazaar.abuse.ch/browse/" rel="noopener noreferrer">MalwareBazaar</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://virus.exchange/samples" rel="noopener noreferrer">VX</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://web.archive.org/" rel="noopener noreferrer">Wayback</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="network-domain-ip-cert">Network: Domain, IP, Cert</h1>
+
+<table>
+<thead>
+<tr>
+  <th>Tool</th>
+  <th>Whois</th>
+  <th>IP</th>
+  <th>DNS</th>
+  <th>URLs</th>
+  <th>Certs</th>
+  <th>C2 Hunting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://www.virustotal.com/gui/home/search" rel="noopener noreferrer">VirusTotal</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://s.threatbook.com/" rel="noopener noreferrer">Threatbook</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://opentip.kaspersky.com/" rel="noopener noreferrer">OpenTIP</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://tria.ge/" rel="noopener noreferrer">Tri.age</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://app.any.run/submissions" rel="noopener noreferrer">Any.Run</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.hybrid-analysis.com/" rel="noopener noreferrer">HybridAnalysis</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.joesandbox.com/" rel="noopener noreferrer">Joe Sandbox</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.filescan.io/" rel="noopener noreferrer">Filescan</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://otx.alienvault.com/" rel="noopener noreferrer">AlienVault</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://threatfox.abuse.ch/browse/" rel="noopener noreferrer">ThreatFox</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://talosintelligence.com/" rel="noopener noreferrer">Talos Intel</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://exchange.xforce.ibmcloud.com/" rel="noopener noreferrer">X-Force</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://pulsedive.com/dashboard/" rel="noopener noreferrer">Pulsedive</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.threatminer.org/" rel="noopener noreferrer">ThreatMiner</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://ti.qianxin.com/" rel="noopener noreferrer">Qianxin</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.google.com/" rel="noopener noreferrer">Google</a> / <a href="https://x.com/search-advanced?lang=en" rel="noopener noreferrer">X</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://search.censys.io/" rel="noopener noreferrer">Censys</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://www.shodan.io/" rel="noopener noreferrer">Shodan</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://en.fofa.info/" rel="noopener noreferrer">FOFA</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://app.validin.com/" rel="noopener noreferrer">Validin</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://search.dnslytics.com/" rel="noopener noreferrer">DNSlytics</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://community.riskiq.com/home" rel="noopener noreferrer">RiskIQ</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://driftnet.io/" rel="noopener noreferrer">Driftnet</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://explore.silentpush.com/" rel="noopener noreferrer">SilentPush</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://app.binaryedge.io/services/query" rel="noopener noreferrer">BinaryEdge</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://app.hunt.io/" rel="noopener noreferrer">Hunt.io</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://www.zoomeye.hk/" rel="noopener noreferrer">ZoomEye</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://crt.sh/" rel="noopener noreferrer">crt.sh</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://viz.greynoise.io/" rel="noopener noreferrer">GreyNoise</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://urlscan.io/" rel="noopener noreferrer">URLScan</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://web.archive.org/" rel="noopener noreferrer">Wayback Machine</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://urlhaus.abuse.ch/browse/" rel="noopener noreferrer">URLHaus</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.criminalip.io/" rel="noopener noreferrer">Criminal IP</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.apivoid.com/tools/ip-reputation-check/" rel="noopener noreferrer">APIVoid</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://sslbl.abuse.ch/" rel="noopener noreferrer">SSLBlacklist</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://feodotracker.abuse.ch/browse/" rel="noopener noreferrer">FeodoTracker</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://dnsdumpster.com/" rel="noopener noreferrer">DNSDumpster</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.abuseipdb.com/" rel="noopener noreferrer">AbuseIPDB</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://cybergordon.com/" rel="noopener noreferrer">Gordon</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="ransomware">Ransomware</h1>
+
+<table>
+<thead>
+<tr>
+  <th>Tool</th>
+  <th>Data Leak</th>
+  <th>Ransomware</th>
+  <th>Stealer</th>
+  <th>Credential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://x.com/search-advanced?lang=en" rel="noopener noreferrer">Twitter</a></td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://ransomwatch.telemetry.ltd/#/recentposts" rel="noopener noreferrer">Ransomwatch</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.ransomlook.io/recent" rel="noopener noreferrer">RansomLook</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.ransom-db.com/real-time-updates" rel="noopener noreferrer">Ransom-db</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://www.ransomware.live/#/recent" rel="noopener noreferrer">Ransomware.live</a></td>
+  <td>🔴</td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+</tbody>
+</table>
+
+<h1 id="email-data">Email Data</h1>
+
+<table>
+<thead>
+<tr>
+  <th>Tool</th>
+  <th>Email Sender</th>
+  <th>Email Object</th>
+  <th>Email Header</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://toolbox.googleapps.com/apps/messageheader/" rel="noopener noreferrer">Google Toolbox</a></td>
+  <td>🔴</td>
+  <td>🔴</td>
+  <td>🟢</td>
+</tr>
+<tr>
+  <td><a href="https://thatsthem.com/" rel="noopener noreferrer">thatsthem</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://ti.qianxin.com/" rel="noopener noreferrer">Qianxin</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+<tr>
+  <td><a href="https://app.osint.industries/" rel="noopener noreferrer">OSINT Industries</a></td>
+  <td>🟢</td>
+  <td>🔴</td>
+  <td>🔴</td>
+</tr>
+</tbody>
+</table>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><span>Fareed Fauzi</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

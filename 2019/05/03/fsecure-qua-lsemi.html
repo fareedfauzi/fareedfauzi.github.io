@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0B1D">
+  <meta name="description" content="Writeup: F-Secure 2019 Qualification and Semi Final">
+  <title>Writeup: F-Secure 2019 Qualification and Semi Final | 0xFF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" width="40" height="40" alt=""> Fareed Fauzi</a>
+    <nav aria-label="Main navigation">
+      <a href="/#posts">Posts</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/about.html">About</a>
+      <a href="/#projects">Projects</a>
+      <a class="profile-link" href="https://github.com/fareedfauzi">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap reading">
+    <article class="reading-content">
+      <a class="back-link" href="/archive.html"><span aria-hidden="true">←</span> Archive</a>
+      <header class="article-header">
+        <p class="post-meta"><time datetime="2019-05-03">May 3, 2019</time> <span aria-hidden="true">·</span> Reverse Engineering <span aria-hidden="true">·</span> Writeup</p>
+        <h1>Writeup: F-Secure 2019 Qualification and Semi Final</h1>
+      </header>
+
+      <div class="prose"><p>Welcome back guys. Today I'm gonna do reverse engineering and steganograpy challenges from FSecure2019.</p>
+
+<h1 id="qualification">Qualification</h1>
+
+<h2 id="challenge-1">Challenge 1</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092607-fb115e39-de2f-4105-b4ec-0d4e6ad7a118.PNG" alt="1"></p>
+
+<p>Investigate the image and then decode the flag. Let's dive in into the image.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092627-288913fb-1bc5-44e2-a757-4daa0da6dc0b.png" alt="2"></p>
+
+<p>Okay first question. We need to decode this image and get "something" from it. Try to extract information using tools like binwalk, foremost and strings gave us nothing. Then I immidiately go to google to check some online stegano tools.</p>
+
+<p>Using this <a href="https://manytools.org/hacker-tools/steganography-encode-text-into-image/" rel="noopener noreferrer">online steganography tool</a>.  I managed to get morse code from the image.</p>
+
+<pre><code>..-. ... ··--·- .. -- .- --. . ··--·- ... - ...-- --. .- -.  --. .-. .- .--. .... -.-- ··--·- --  .-. ... . -.-.  -.. . ··--·- -.-. -.-- -... . .-.
+</code></pre>
+
+<p>Decode the morse code using <a href="https://cryptii.com/pipes/morse-code-to-text" rel="noopener noreferrer">this online tool converter</a> and we get the flag.</p>
+
+<p>The flag is <code>fsoimageost3ganographyomorsecodeocyber</code></p>
+
+<h2 id="challenge-5">Challenge 5</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092724-581cf385-5b55-4943-98c2-f95af0f37e04.PNG" alt="3"></p>
+
+<p>Organizer gave us a file which we don't know what file it is. Trying <code>file</code> command on it gave us nothing. Just a "data" output.</p>
+
+<p>Strings command it gave us this strange strings.</p>
+
+<pre><code>#@~^NgAAAA==\ko$K6,J0k+ ^!9kUo|xG2M!4^n:1X4.E~,vl~~JP4PWVmLPb/lE8BEAAA==^#~@
+</code></pre>
+
+<p>Hmm. Still gave us no clue.</p>
+
+<p>Then I try to execute binwalk command, and yeah it make me smile again to solve this challenge.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092760-04b5049e-3575-45d1-840b-aede1dd027c3.PNG" alt="4"></p>
+
+<p>It's a Windows Script Encode! I immidately go to google, search some decoder for it and I found <a href="http://www.password-crackers.com/crack/scrdec.html" rel="noopener noreferrer">this</a>. Download it and execute on our file.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092767-13005a88-c872-40c1-9df3-6811ce2ea0fe.PNG" alt="5"></p>
+
+<p>Apply strings command to file that have decoded (challenge5decoded) gave us the flag!</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092787-844be9c9-2b6c-4c0f-8316-241e61844f06.PNG" alt="6"></p>
+
+<p>The flag is <code>fsenc0ding_nopr0blemcyber</code></p>
+
+<h2 id="challenge-6">Challenge 6</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092800-6ab9c1ca-e481-4896-8d79-f46e3e4d4230.PNG" alt="7"></p>
+
+<p>Investigate the Spreadsheet. Okay let's dive in into the document. Basically, we need to clarify that Microsoft office file is actually a compressed file. Therefore we can decompressed it. </p>
+
+<p>Unzip it and then we will get these files.</p>
+
+<ul>
+<li>rels</li>
+<li>customXml</li>
+<li>docProps</li>
+<li>xl</li>
+<li>[Content_Types]</li>
+</ul>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092816-b2f77a91-85cf-4eca-b9f4-95e9d7775ba6.PNG" alt="8"></p>
+
+<p>Investigate it using Sublime text, one by one of the files and we managed to get the flag in <code>xl/worksheet/sharedStrings.xml</code>.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092826-d6f083dd-24f8-4833-b0c7-40d03bbd9249.PNG" alt="9"></p>
+
+<p>The flag is <code>fssUPERhIdDEncyber</code></p>
+
+<h2 id="challenge-8">Challenge 8</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092838-f3c197ca-4912-4de3-919d-372d7b9bd0ab.PNG" alt="10"></p>
+
+<p>Execute <code>file</code> command on the binary, and it said the binary is a CDFV2 Microsoft Outlook Message.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092851-2c1e8587-8cf1-4301-b2d9-3a6c4e657cbf.PNG" alt="11"></p>
+
+<p><code>strings</code> command it gave us a big clue how to find the flag. It give us an encrypted text and said "<code>I hope you remember what base it is :p</code>"</p>
+
+<p>So, it said something about base. Hmm. Base64? Base32? The text seems not like the format of both of this base. After doing some google, there is one more base which is base85 / Ascii85 !</p>
+
+<p>I use this online <a href="https://cryptii.com/pipes/ascii85-encoding" rel="noopener noreferrer">tool</a>, and we got the flag!</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092860-3eaf0c78-b1e1-4671-b154-726d6afd295f.PNG" alt="12"></p>
+
+<p>The flag is <code>fsbase85enc0dedcyber</code></p>
+
+<h2 id="challenge-9">Challenge 9</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206092886-37b2524a-389e-4a0e-b19e-21ff4d17b27c.PNG" alt="13"></p>
+
+<p>They gave us a picture of FSecure logo again. This must be steganography challenge again.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093006-789695fb-a4e2-4f99-b347-3f71d761aa3e.jpeg" alt="14"></p>
+
+<p>Google some of online steganography tools and we found this <a href="https://futureboy.us/stegano/decinput.html" rel="noopener noreferrer">site</a>.</p>
+
+<p>Upload the photo and give "fsecure" as the password. Then, we got the flag.</p>
+
+<p>The flag is <code>fsmeta_stegcyber</code></p>
+
+<h2 id="challenge-10">Challenge 10</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093021-07743b92-1136-4567-bfe6-1c6e19fe54d1.PNG" alt="15"></p>
+
+<p>Soon we download the file, we executed it.</p>
+
+<p>The program ask me for a PIN number.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093041-42fdd8a9-c486-4b8b-b77c-3ca0d9fc6b6e.PNG" alt="16"></p>
+
+<p>Test the program with a random key gave us this strings <code>"I'll give you an A for effort... but better luck next time!"</code></p>
+
+<p>Okay let's open it using IDA to dive into it's code.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093064-8474d4ef-e13b-459e-aa84-479ba8fa3c6f.PNG" alt="17"></p>
+
+<p>I go to Strings window to get clue where the main function are. From the strings window, I double click on "INPUT THE KEY" and it bring me to .rdata segment.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093080-10ca376b-59ac-4aa9-9b4a-f601f510924a.PNG" alt="18"></p>
+
+<p>Then, click on the variable name "<code>aInputTheKey</code>" press X for cross reference. Cross references can help us determine where certain functions were called from, which can be useful for a number of reasons. </p>
+
+<p>So, this strings were called by this instruction. Double click on it will bring us to the instruction code. </p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093087-ad4d8dec-9312-4bc6-b031-ebf94ffc42fb.PNG" alt="19"></p>
+
+<p>From this graph, we can see it compare our input with number "<code>1337</code>".</p>
+
+<p>Decompile it, we can see the in the circle, the flag is obfuscated by some algorithm.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093099-631881ef-459a-4131-ac88-65418a625e0c.PNG" alt="20"></p>
+
+<p>Try 1337 as the PIN and we got the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093221-622d849a-2175-4721-bfb5-89a64e300b34.PNG" alt="21"></p>
+
+<p>The flag is <code>fs4NT1D3BUGIZCOMM0Ncyber</code></p>
+
+<h1 id="semi-final">Semi-Final</h1>
+
+<p>You can get the dump binaries at <a href="https://mega.nz/#!mvxxwCxC!IbUSKXwq5cdPRJQ9L1RFrICbPgU3dIny0ffyu0Clzt8" rel="noopener noreferrer">here</a>.</p>
+
+<h2 id="challenge-1-2">Challenge 1</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093259-b43b669a-407a-4a47-a427-337ba5c2f999.PNG" alt="22"></p>
+
+<p>The first challenge was about a .jar file. Let's see what is the output when we execute it. </p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093274-c0545f1d-965f-4be9-80c0-dd8fe5aa8ae5.PNG" alt="23"></p>
+
+<p>Run it in terminal gave us an output said "<code>Nice Try!</code>".</p>
+
+<p><strong>Step 1:</strong></p>
+
+<p>Decompile it using JADX and then we will get the souce code of the program.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093288-2875cb37-c380-43a0-82a3-a365b69dc390.PNG" alt="24"></p>
+
+<p>After understand the codes, you can see that the flag was encrypted using xor operation with a letter "A".</p>
+
+<p><strong>Step 2:</strong></p>
+
+<p>Let's do a script with python to reverse xor the encrypted string.</p>
+
+<p>First, I converted the xored string to hexadecimal value.</p>
+
+<pre><code>*wwvrvyrqvsw wpvwuqwrvxwswtvs* --&gt; *0x77 0x77 0x76 0x72 0x76 0x79 0x72 0x71 0x76 0x73 0x77 0x20 0x77 0x70 0x76 0x77 0x75 0x71 0x77 0x72 0x76 0x78 0x77 0x73 0x77 0x74 0x76 0x73*
+</code></pre>
+
+<p>Then, I make the script with the hexa values.</p>
+
+<pre><code>    s = [0x77, 0x77, 0x76, 0x72, 0x76, 0x79, 0x72, 0x71, 0x76, 0x73, 0x77, 0x20, 0x77, 0x70, 0x76, 0x77, 0x75, 0x71, 0x77, 0x72, 0x76, 0x78, 0x77, 0x73, 0x77, 0x74, 0x76, 0x73]
+    // each of 0x__ is the characters of the encrypted string.
+
+    print  ''.join([chr(i ^  0x41) for i in s])
+    // 0x41 is letter "A" in hexadecimal
+</code></pre>
+
+<p>Or you can cook the string using this <a href="https://gchq.github.io/CyberChef/#recipe=XOR%28%7B%27option%27:%27Hex%27,%27string%27:%2741%27%7D,%27Standard%27,false%29&amp;input=d3d2cnZ5cnF2c3cgd3B2d3Vxd3J2eHdzd3R2cw" rel="noopener noreferrer">recipe!</a>  </p>
+
+<p><strong>Step 3:</strong>
+Execute the command and it will print a hexadecimal value. Convert it to ASCII will give us the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093389-fb55d3ce-479e-4c94-90dc-d87c52ca2f3d.PNG" alt="25"></p>
+
+<p><code>xxd</code> - make a hexdump of the binary.</p>
+
+<p><code>-r</code>  tells it to convert hex to ascii as opposed to its normal mode of doing the opposite.</p>
+
+<p><code>-p</code>  tells it to use a plain format.</p>
+
+<p>The flag is <code>fsx0rjav@cyber</code></p>
+
+<h2 id="challenge-2">Challenge 2</h2>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093414-efc9e007-4546-4a36-8ff6-401fca1cb572.PNG" alt="26"></p>
+
+<p>This challenge was quite easy. They gave us a .pyc binary. </p>
+
+<p>If you don't know what file it is, just issuing <code>file</code> command on it then it will tell us it's a <code>python 2.7 byte-compiled</code>. Knowing what file it is, can give you clue how to run the binary. </p>
+
+<p>Run the python program and then it print a hexa strings. Decode the hexadecimal into ASCII characters will get us the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093431-a9e67810-dce6-4351-a400-4435711bd2e3.PNG" alt="27"></p>
+
+<p>The flag is <code>fsx0r3dpythoncyber</code></p>
+
+<h2 id="challenge-3">Challenge 3</h2>
+
+<p>This challenge was tough for me. My debugging skill was so bad. I think I was so lucky to get the flag by patching randomly the conditional jump using IDA Pro.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093451-5cab3542-de0d-4595-a443-c1c7a3829cc1.PNG" alt="28"></p>
+
+<p>Execute the program and then it will print a youtube link.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093471-f54e13ba-7f3e-4d53-9706-aa3f13e03e0b.PNG" alt="29"></p>
+
+<p>Open it using IDA and I saw another youtube link.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206093485-5ca565d4-9ff3-45ed-959b-34c31abcd77e.PNG" alt="30"></p>
+
+<p>The blue pen is for the printed youtube link, and the red pen is the other youtube link I mentioned before.</p>
+
+<p>From the graph view above, I decided to patch a few conditional jump to make the program print the "other" youtube link. But, surprisingly.. it print the flag we wanted hahaha. </p>
+
+<p>I really don't know how this program work actually.  The assembly code and  decompiled code are also looks messy to me. I was really lazy to dive in into the assembly code deeply.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/31.PNG" alt="enter image description here"></p>
+
+<p>After patch the program.. I executed the patched binary and it print the flag.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/32.PNG" alt="enter image description here"></p>
+
+<p>The flag is <code>fsRICKR0LLEDcyber</code></p>
+
+<h2 id="challenge-4">Challenge 4</h2>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/33.PNG" alt="enter image description here"></p>
+
+<p>Soon get the binary, unzip it recursively four times until you get two files called <code>almost_there</code> (encrypted zip file) and <code>rockyou.txt</code> (dictionary for bruteforcing the encrypted zip file).</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/34.PNG" alt="enter image description here"></p>
+
+<p>Crack the encrypted zip file using <em>rockyou.txt dictionary</em> with fcrackzip.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/35.PNG" alt="enter image description here"></p>
+
+<pre><code>fcrackzip -u -D -p rockyou.txt almost_there
+
+PASSWORD FOUND!!!!: pw == lovet-joearceneaux
+</code></pre>
+
+<p><code>-u</code>  tells the program to test the password with unzip before declaring it correct</p>
+
+<p><code>-D</code> to specify a dictionary based attack</p>
+
+<p><code>-p</code> which is used to specify the password file.</p>
+
+<p>Then, <code>unzip</code> the file with cracked password and it will extracting a file called flag. <code>cat</code> command the flag gave us the flag.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/36.PNG" alt="enter image description here"></p>
+
+<p>The flag is <code>fs_compr3ss10n_w1th_unknOwn_p@ssw0rd_cyber</code></p>
+
+<h2 id="challenge-5-2">Challenge 5</h2>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/37.PNG" alt="enter image description here"></p>
+
+<p>This challenge require knowledge in powershell obfuscation. </p>
+
+<p>We try to execute the powershell and it printed "<code>No, this is not the answer!</code>".</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/38.PNG" alt="enter image description here"></p>
+
+<p>Okay now let's open the .ps1 file with your text editor. Remove this line.</p>
+
+<pre><code>|&amp;( $enV:cOMSpEC[4,26,25]-JOIN'')
+</code></pre>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/39.PNG" alt="enter image description here"></p>
+
+<p>Then, execute the .ps1 file back will print us the real text of obfuscated script. </p>
+
+<p>There we see the flag of this challenge.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/40.PNG" alt="enter image description here"></p>
+
+<p>The flag is <code>fsThIngsVDO4cyber</code>.</p>
+
+<h2 id="challenge-7">Challenge 7</h2>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/41.PNG" alt="enter image description here"></p>
+
+<p>Execute the program and it ask us for a true/false question. Giving a wrong answer will make the program terminate.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/42.PNG" alt="enter image description here"></p>
+
+<p>After doing static analysis on the application, this binary was packed using UPX packer. So, we need to unpack it to reverse the program. You can unpack it using upx tool. I use <a href="http://www.pazera-software.com/download.php?id=0022&amp;ft=i32&amp;f=FUPX_Setup.exe" rel="noopener noreferrer">this</a>.</p>
+
+<p>Open it using IDA gave us the answer of each of the question in the main function.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/43.PNG" alt="enter image description here"></p>
+
+<p>The answer is</p>
+
+<ol>
+<li>true</li>
+<li>true</li>
+<li>false</li>
+<li>true</li>
+<li>false</li>
+<li>false</li>
+<li>true</li>
+<li>true</li>
+<li>true</li>
+<li><p>false</p>
+
+<p>After submitting the all true answer, it will print us the flag.</p></li>
+</ol>
+
+<p>The flag is <code>fswh@tw@sth@tcyber</code>.</p>
+
+<h2 id="challenge-10-2">Challenge 10</h2>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/44.PNG" alt="enter image description here"></p>
+
+<p>The file is a document file by Microsoft Word.</p>
+
+<p>Issuing <code>binwalk -e</code> command to the file will extract us the files embedded in the document file.</p>
+
+<pre><code>binwalk -e 1124.doc
+
+DECIMAL       HEXADECIMAL     DESCRIPTION
+--
+6034          0x1792          Zip archive data, at least v2.0 to extract, compressed size: 255, uncompressed size: 540, name: [Content_Types].xml
+6338          0x18C2          Zip archive data, at least v2.0 to extract, compressed size: 192, uncompressed size: 310, name: _rels/.rels
+6571          0x19AB          Zip archive data, at least v2.0 to extract, compressed size: 131, uncompressed size: 138, name: theme/theme/themeManager.xml
+6760          0x1A68          Zip archive data, at least v2.0 to extract, compressed size: 1704, uncompressed size: 7076, name: theme/theme/theme1.xml
+8516          0x2144          Zip archive data, at least v2.0 to extract, compressed size: 182, uncompressed size: 283, name: theme/theme/_rels/themeManager.xml.rels
+9116          0x239C          End of Zip archive, footer length: 22
+9138          0x23B2          XML document, version: "1.0"
+12461         0x30AD          Zip archive data, at least v2.0 to extract, compressed size: 254, uncompressed size: 481, name: [Content_Types].xml
+12764         0x31DC          Zip archive data, at least v2.0 to extract, compressed size: 214, uncompressed size: 404, name: _rels/.rels
+13019         0x32DB          Zip archive data, at least v2.0 to extract, compressed size: 714, uncompressed size: 2678, name: drs/e2oDoc.xml
+13777         0x35D1          Zip archive data, at least v2.0 to extract, compressed size: 221, uncompressed size: 269, name: drs/downrev.xml
+14286         0x37CE          End of Zip archive, footer length: 22
+22528         0x5800          XML document, version: "1.0"
+28544         0x6F80          XML document, version: "1.0"
+36928         0x9040          XML document, version: "1.0"
+40832         0x9F80          XML document, version: "1.0"
+41088         0xA080          XML document, version: "1.0"
+41920         0xA3C0          XML document, version: "1.0"
+</code></pre>
+
+<p>Go to <code>_1124.doc.extracted\drs</code>, open the <code>e2oDoc.xml</code> using your text editor.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/45.PNG" alt="enter image description here"></p>
+
+<p>From the display above, the characters with "<code>&amp;#xA;</code>" looks suspicious to me. Remove it one by one will give us the clear text of the flag.</p>
+
+<p><img loading="lazy" src="/assets/images/fsecure19/46.PNG" alt="enter image description here"></p>
+
+<p>The flag is <code>fsHideInAltTextcyber</code>.</p>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><span>Fareed Fauzi</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

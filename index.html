@@ -4,50 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E0B1D">
-  <meta name="description" content="Fareed Fauzi's portfolio of malware research, reverse engineering, and open-source security tools.">
-  <title>0xFF | Security Research</title>
+  <meta name="description" content="0xFF is Fareed Fauzi's blog about malware analysis, reverse engineering, and security research.">
+  <title>0xFF | Security Research Blog</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
-    <a class="brand" href="#top"><img class="brand-logo" src="logo.png" width="40" height="40" alt=""> Fareed Fauzi</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" width="40" height="40" alt=""> Fareed Fauzi</a>
     <nav aria-label="Main navigation">
-      <a href="#about">About</a>
+      <a href="#posts">Posts</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/about.html">About</a>
       <a href="#projects">Projects</a>
       <a class="profile-link" href="https://github.com/fareedfauzi">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
   <main id="main" class="wrap">
-    <section class="hero" id="about" aria-labelledby="name">
+    <section class="hero" aria-labelledby="name">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Security research &amp; tooling</p>
+        <p class="eyebrow"><span class="status-dot"></span> Fareed Fauzi’s research blog</p>
         <h1 id="name">0x<span>FF</span></h1>
-        <p class="intro">I pull apart malware to understand how it works and build tools that help analysts do the same.</p>
-        <div class="actions">
-          <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-          <a class="button secondary" href="https://github.com/fareedfauzi">View GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+        <p class="intro">Notes on malware analysis, reverse engineering, and the tools I build along the way.</p>
       </div>
-      <figure class="console" aria-hidden="true">
-        <div class="console-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>fareedfauzi / profile</span></div>
-        <div class="console-body">
-          <div class="radar"><span></span><span></span><span></span><b></b><i></i><i></i><i></i></div>
-          <div class="console-text">
-            <p><strong>❯</strong> whoami</p>
-            <p>fareedfauzi</p>
-            <p><strong>❯</strong> cat interests.txt</p>
-            <p>malware research<br>reverse engineering<br>open-source tooling</p>
-            <span class="cursor"></span>
-          </div>
-        </div>
-      </figure>
     </section>
+
+    <div class="blog-layout">
+      <section id="posts" aria-labelledby="post-title">
+        <div class="section-heading">
+          <h2 id="post-title">Latest posts</h2>
+          <a href="/archive.html">Full archive <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="post-list">
+<li><a class="post-row" href="/2025/08/16/Threat-Attribution.html">
+          <div><p class="post-meta"><time datetime="2025-08-16">Aug 16, 2025</time> <span aria-hidden="true">·</span> Threat Intelligence</p>
+          <h3>Cheatsheet: Threat Attribution in Threat Intelligence</h3></div><span aria-hidden="true">↗</span>
+        </a></li>
+<li><a class="post-row" href="/2024/11/04/Enrich-TI-OSINT.html">
+          <div><p class="post-meta"><time datetime="2024-11-04">Nov 4, 2024</time> <span aria-hidden="true">·</span> Threat Intelligence</p>
+          <h3>Cheatsheet: Enrich Threat Information via OSINT tools</h3></div><span aria-hidden="true">↗</span>
+        </a></li>
+<li><a class="post-row" href="/2024/07/13/PEB-Walk.html">
+          <div><p class="post-meta"><time datetime="2024-07-13">Jul 13, 2024</time> <span aria-hidden="true">·</span> Malware</p>
+          <h3>Dive into PEB Walk in Malware Analysis</h3></div><span aria-hidden="true">↗</span>
+        </a></li>
+<li><a class="post-row" href="/2024/06/01/Hashing-Algo.html">
+          <div><p class="post-meta"><time datetime="2024-06-01">Jun 1, 2024</time> <span aria-hidden="true">·</span> Malware</p>
+          <h3>Determine and understand hashing algorithms for Malware Analysis</h3></div><span aria-hidden="true">↗</span>
+        </a></li>
+<li><a class="post-row" href="/2024/04/20/Maldoc-Analysis.html">
+          <div><p class="post-meta"><time datetime="2024-04-20">Apr 20, 2024</time> <span aria-hidden="true">·</span> Malware</p>
+          <h3>Cheatsheet: Malicious Document Analysis</h3></div><span aria-hidden="true">↗</span>
+        </a></li>
+<li><a class="post-row" href="/2024/03/29/Linux-Forensics.html">
+          <div><p class="post-meta"><time datetime="2024-03-29">Mar 29, 2024</time> <span aria-hidden="true">·</span> DFIR</p>
+          <h3>Cheatsheet: Linux Forensics Analysis</h3></div><span aria-hidden="true">↗</span>
+        </a></li>
+</ul>
+      </section>
+
+      <aside id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="blog-panel">
+          <p>I’m Fareed Fauzi. I pull apart malware to understand how it works and build tools that help analysts do the same.</p>
+          <a href="/about.html">About this blog <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </div>
 
     <section class="projects" id="projects" aria-labelledby="project-title">
       <div class="section-heading">

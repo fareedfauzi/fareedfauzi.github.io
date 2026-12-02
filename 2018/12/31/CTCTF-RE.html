@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0B1D">
+  <meta name="description" content="Writeup: CipherText CTF 2018 Reverse Engineering Challenges">
+  <title>Writeup: CipherText CTF 2018 Reverse Engineering Challenges | 0xFF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" width="40" height="40" alt=""> Fareed Fauzi</a>
+    <nav aria-label="Main navigation">
+      <a href="/#posts">Posts</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/about.html">About</a>
+      <a href="/#projects">Projects</a>
+      <a class="profile-link" href="https://github.com/fareedfauzi">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap reading">
+    <article class="reading-content">
+      <a class="back-link" href="/archive.html"><span aria-hidden="true">←</span> Archive</a>
+      <header class="article-header">
+        <p class="post-meta"><time datetime="2018-12-31">Dec 31, 2018</time> <span aria-hidden="true">·</span> Reverse Engineering <span aria-hidden="true">·</span> Writeup</p>
+        <h1>Writeup: CipherText CTF 2018 Reverse Engineering Challenges</h1>
+      </header>
+
+      <div class="prose"><p>Hye, Assalamualaikum. First of all, this is the first version of CipherText CTF. It’s a first Online Cyber Security competition for all Arab talents in security field. Imran (My teammate) and I playing this game only for fun and of course, to improve our knowledge and skills in this type of security challenge. From 319 teams, we (Ultraman) managed to got 24th place for this CTF.</p>
+
+<p>The scoreboard:-</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090036-0bea0e70-47fa-4ecd-9fd2-4395626ef762.png" alt="1"></p>
+
+<p>So, today I’ll be focus only on reversing challenge because these challenge are the only challenges I solved, while the others challenges were solved by Imran.</p>
+
+<p>Let’s begin!</p>
+
+<ol>
+<li><a href="#rev-101" rel="noopener noreferrer">Rev 101</a></li>
+<li><a href="#small-pieces" rel="noopener noreferrer">Small Pieces</a></li>
+<li><a href="#handler" rel="noopener noreferrer">Handler</a></li>
+</ol>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090052-0896f708-5f1b-49d1-aaeb-2602d1cd34cf.png" alt="2"></p>
+
+<hr>
+
+<h1 id="rev-101">Rev 101</h1>
+
+<p>Reverse-101.bin is a 64 bit ELF executable.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090072-59c475f0-e5d0-41f7-bf87-89bde9f84f17.png" alt="3"></p>
+
+<p>First thing first, I do run the binary on my Linux to check what will their return if I’m input something for the binary.</p>
+
+<p>Usually when I’m doing reverse, I’ll do both static and dynamic analysis on the binary I working for. So, in this case, I’ll use <strong>IDA pro</strong> for static analysis and <strong>GDB-debugger</strong> for dynamic analysis.</p>
+
+<p>Open up IDA, and let’s start take a look on main function.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090079-7c2c5d3b-4405-4960-8463-a1db9e2112b2.png" alt="4"></p>
+
+<p>On the main function, we can see the strings like <code>“Try harder!!”</code> and <code>“Think out of the BOX!”</code> that program return if we put some input into it. As we can see, after print out the strings, all of them will jump into the <strong>loc_82B</strong> function.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090091-6c8dbb97-054d-4d7e-9f05-f50873303d92.png" alt="5"></p>
+
+<p>In <strong>loc_82B</strong> function, there is a lot of <code>LEA</code> instruction onto the <code>RAX</code> registry and then, it will put the value into our stack. Based on the strings character, it’s look like a random strings to me. But also, it could be important too because after the <code>LEA</code> instructions, the program make a <code>MOV</code> instruction for the flag format <code>CTCTF{</code> characters into the stack too.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090098-cd4962ec-8587-4580-af54-486456a96da8.png" alt="6"></p>
+
+<p>Looking into the next subfunctions...</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090109-fb848c20-e03a-46df-8c8f-99aac2b4c319.png" alt="7"></p>
+
+<p>The  <strong>loc_A3A</strong> function will compare the length of a strings at  <code>[rbp+var_12C]</code> with <code>30</code>, where I think this must be the length of the flag. If the length equal to 30, then it will go to red arrow function which is the flag format last character, “}” and then the program exit. And if it’s not, it will got to green arrow functions.</p>
+
+<p>While on the left side (green arrow), we can see there will be a loop process on the program, which is this must be an algorithm to get the character by character of our flag.</p>
+
+<p>Open up GDB, let’s examine the left side function.</p>
+
+<p>By debugging the <code>loc_9E1</code> function and observe the changes in <code>RDX</code> registry. I noticed, the characters in the <code>RDX</code> look alike a character for a strings which is maybe the flag we looking for.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090140-6281d2dd-f94b-4640-bb5a-91a57ccbf0fc.png" alt="8"></p>
+
+<p>So, the first char is “T”. Let’s continue debugging it to get the second char.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090155-32f08936-b463-42be-990f-69f1fe8ab8ee.png" alt="9"></p>
+
+<p>So, we got the second char which is <code>“h”</code>.</p>
+
+<p>So, from here, I examine the  <code>RDX</code>  registry until I get the full flag strings by set the breakpoint on offset  <code>0x555555554a20</code> which is the offset where <code>RDX</code>  changing their value (flag char) and then continue the program with command <code>c</code> to get the next char.</p>
+
+<p>After the last char, “g”.. the program will be exited normally.</p>
+
+<p>So based on our examination in  <code>loc_9E1</code> function , the full strings will be “<code>Th1S_1S_4N_e4Sy_R3v3Rs1ng</code>“.</p>
+
+<p>Put it into the flag box with flag format  <strong>CTCTF{}</strong>, and the answer will be correct!</p>
+
+<hr>
+
+<h1 id="small-pieces">Small Pieces</h1>
+
+<p>For this challenge, it were quite easy than the challenge before.</p>
+
+<p>Run the program, and it’s only return a “<code>D0n3!</code>” text.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090177-23ab4d79-0ee0-4d38-b5da-48a320f0a128.png" alt="10"></p>
+
+<p>Fire up GDB, then I start digging more on the main function.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090196-3ee5e622-071a-48d8-a96f-896a3d87c9b6.png" alt="11"></p>
+
+<p>Ok now, by using GDB, set a breakpoint on <strong>main</strong> function and then I run the program. So now, it will pause on top of the instruction in main function.</p>
+
+<p>After that, based on Image above, I set a breakpoint after <code>&lt;part4&gt;</code> function which is on offset <code>0x00005555555553cb</code> and we can see the flag in <code>RDX</code> registry by just run the program after that.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090209-30298a11-41b5-4899-b244-0ccef136bc6c.png" alt="12"></p>
+
+<p>The red pen is our break point and the blue pen is the flag we looking for.</p>
+
+<p>Easy right?</p>
+
+<hr>
+
+<h1 id="handler">Handler</h1>
+
+<p>This challenge should be hard I think. But I don’t know why I got the flag for this challenge only in 5 minutes. Maybe I’m doing it using unefficient way.</p>
+
+<p>Like the other challenge, let’s run the program first.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090223-76760b93-b49f-4639-b0d4-7e63de18adf4.png" alt="13"></p>
+
+<p>After that, let’s do static analysis on the binary using IDA.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090250-f2d815f5-df3f-484b-8c40-e60c27040ee5.png" alt="14"></p>
+
+<p>In the function list, the most interesting function is <code>getm3flag</code> function. I think this function will print out the flag we looking for.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090287-227c2cbf-c80d-48da-85e7-6cd527bc0836.png" alt="15"></p>
+
+<p>Let’s open up GDB, break on main.</p>
+
+<p>Run the program and the program will pause on our main function.</p>
+
+<p>From here, set the instruction pointer by jumping to that  <strong>getm3flag</strong>  function and then, we will get the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090308-b45f2889-e790-4c4b-b1be-ccf2a905802d.png" alt="16"></p>
+
+<p>The flag is <code>CTCTF{N3v3r_g1V3_uP#_#}</code></p>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><span>Fareed Fauzi</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>

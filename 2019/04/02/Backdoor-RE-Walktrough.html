@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E0B1D">
+  <meta name="description" content="Writeup: Backdoor CTF Practice Arena Reversing Challenge">
+  <title>Writeup: Backdoor CTF Practice Arena Reversing Challenge | 0xFF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" width="40" height="40" alt=""> Fareed Fauzi</a>
+    <nav aria-label="Main navigation">
+      <a href="/#posts">Posts</a>
+      <a href="/archive.html">Archive</a>
+      <a href="/about.html">About</a>
+      <a href="/#projects">Projects</a>
+      <a class="profile-link" href="https://github.com/fareedfauzi">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap reading">
+    <article class="reading-content">
+      <a class="back-link" href="/archive.html"><span aria-hidden="true">←</span> Archive</a>
+      <header class="article-header">
+        <p class="post-meta"><time datetime="2019-04-02">Apr 2, 2019</time> <span aria-hidden="true">·</span> Reverse Engineering <span aria-hidden="true">·</span> Writeup</p>
+        <h1>Writeup: Backdoor CTF Practice Arena Reversing Challenge</h1>
+      </header>
+
+      <div class="prose"><p>Below are the few reverse engineering category's challenges that I've been solved. It was a pretty easy challenge to solve.</p>
+
+<h1 id="revfun">revfun</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090920-c28f4614-18a9-4a65-b0b4-5ed4bf02105b.png" alt="1"></p>
+
+<p><strong>Step 1</strong>:<br>
+Run <code>file</code> command on the binary. Now we know that it’s a ELF 64 bit file.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206090973-54fed596-555e-49c1-8ad6-e22778df6a7b.png" alt="2"></p>
+
+<p><strong>Step 2</strong>:<br>
+Use <code>strings</code> command to display all the strings on the binary and we can see there is a suspicious string <code>“dlr0w_s1h7_s1_yz4rC”</code>. If we reverse the char string, it said <code>“crazy_is_this_world”</code>.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091002-34a2fc11-0b41-4dcf-b333-0787d77df8d6.png" alt="3"></p>
+
+<p><strong>Step 3</strong>:<br>
+Try the password on the binary.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091013-5cadaafa-ae17-4dc4-b2c5-f1e72f235750.png" alt="4"></p>
+
+<p><strong>Step 4</strong>:<br>
+Try on <code>netcat</code>, and it will print our flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091034-df0c3fb7-4ac2-4f06-a91c-d62dc63de6c0.png" alt="5"></p>
+
+<h1 id="debug">debug</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091050-7f8b8a4f-b8aa-433e-9737-d8c7019e3915.png" alt="6"></p>
+
+<p><strong>Step 1:</strong>
+Run <code>file</code> command on the binary. Now we know that it’s a ELF 32 bit file.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091058-fe5abc7b-74f7-4c96-a33b-bf9d98e41e37.png" alt="7"></p>
+
+<p><strong>Step 2:</strong>
+Try to run the program, and it’s return nothing.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091077-4c0cc757-1dd3-411e-a66e-e1b0e397faa3.png" alt="8"></p>
+
+<p><strong>Step 3:</strong>
+Open the program using IDA Pro. We can see on the left side of the IDA program, there is a bunch of function names. After little bit of exploration on the functions, the functions <code>sub_804849B</code> look interesting to me.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091113-66c4613f-3b95-4a4c-aa09-739ad549e078.png" alt="9"></p>
+
+<p>It push a strings <code>Printing flag</code>. So, I think this must be a function that print the flag. So, I rename the function <code>sub_804849B</code> to <code>PrintFlag</code> for easy for me to remember which function does the print flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091127-26600969-9170-42b1-b99a-cfe6c91dc895.png" alt="10"></p>
+
+<p><strong>Step 4</strong>:<br>
+Okay all we need now it’s to patch the program that will jump to the <code>PrintFlag</code> function. First thing we must know, every program will start executing something at <code>_start</code> function. So, go to the <code>_start</code> and we can see it will call <code>_libc_start_main</code>.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091158-6a29a0f5-0e28-4b0b-ae8a-c2537c89746c.png" alt="11"></p>
+
+<p>Let’s patch the program by change the <code>_libc_start_main</code> function to <code>PrintFlag</code> function.</p>
+
+<p>Click on <code>libc_start_main</code> function =&gt; Go to <code>edit</code> =&gt; <code>Patch program</code> =&gt; <code>Assemble</code></p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091178-7e06efb5-e5b3-4862-8b33-dda3a14e5f29.png" alt="12"></p>
+
+<p>Change the <code>libc_start_main</code> function to <code>_PrintFlag</code> function. Then click OK. Then close.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091198-e8ad8249-ec7d-4a57-9017-ac394590a5a5.png" alt="13"></p>
+
+<p><strong>Step 5:</strong></p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091218-bdb8b457-0832-4571-994e-6655fe3b01ef.png" alt="14"></p>
+
+<p>Save the patch by go to <em>edit</em> =&gt; <em>Patch program</em> =&gt; <em>Apply patches to input file.</em></p>
+
+<p><strong>Step 6:</strong>
+After patched the program, just run the binary and it will print the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091246-16362253-0aae-4044-bfea-8314f92b11ae.png" alt="15"></p>
+
+<h1 id="bin-easy">bin-easy</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091332-bb56d157-ad02-4069-80e0-083cb02b2f00.png" alt="16"></p>
+
+<p><strong>Step 1:</strong>
+Run <code>file</code> command on the binary.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091344-63d463c2-0ec2-485b-b98f-5299065e66ea.png" alt="17"></p>
+
+<p><strong>Step 2:</strong>
+Run <code>strings</code> command and we got the sha256 of the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091360-130a2def-02c1-4557-a9e5-20be20a30465.png" alt="18"></p>
+
+<h1 id="bin-medium">bin-medium</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091383-20420a51-8eb9-4aa3-8c49-f1c9fe01aecb.png" alt="19"></p>
+
+<p><strong>Step 1</strong>:<br>
+Run <code>file</code> command on the binary.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091397-09933a8f-f6b5-4079-9172-e7703e15578b.png" alt="20"></p>
+
+<p><strong>Step 2:</strong>
+Try execute the program, and input random passphrase and it return a string.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091417-557dc40d-fac5-483a-976c-d14dca93da5c.png" alt="22"></p>
+
+<p><strong>Step 3:</strong>
+By analyzed the binary on IDA, if the input are wrong it will jump to a function that will print the string <code>Thank you, but you aint getting the flag</code>. I renamed the function to <code>WrongPassword</code> for easy for me to remember the function name.</p>
+
+<p>So, all we need now it’s patch the conditional jump <code>jnz WrongPassword</code> to <code>jz WrongPassword</code>.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091432-a6d537a6-561d-4a64-b609-d56369c21b30.png" alt="23"></p>
+
+<p>Save the patched program.</p>
+
+<p><strong>Step 4:</strong>
+Run the program and enter a random passphrase. Now, it will print the sha256 of the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091441-31619e46-4650-4d3b-8082-e8fe586a3ae7.png" alt="24"></p>
+
+<h1 id="hiddenflageasy">hiddenflag–easy</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091454-d1f8c5fb-aec0-4316-8906-11214de42855.png" alt="25"></p>
+
+<p><strong>Step 1</strong>:<br>
+Run <code>file</code> command on the binary first.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091473-c84ca141-f990-49f3-93a1-44f02460c5d8.png" alt="26"></p>
+
+<p><strong>Step 2</strong>:<br>
+Execute the binary and it’s return a string.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091487-1f0d9eb6-300c-4a87-80a4-d33e0e1244f0.png" alt="27"></p>
+
+<p><strong>Step 3</strong>:<br>
+Issuing <code>strings</code> command and from there we got the sha256 of the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091521-0c2e9f9e-b1d6-4109-bbc2-2fd2e4dcf4d6.png" alt="28"></p>
+
+<h1 id="hiddenflag-medium">hiddenflag-medium</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091544-d6a25b64-539b-4a43-9036-3caf022f3c2b.png" alt="29"></p>
+
+<p><strong>Step 1</strong>:<br>
+Issue <code>file</code> command on the binary.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091559-bc64bf72-40c8-4fa3-a0fa-518029df1bb5.png" alt="30"></p>
+
+<p><strong>Step 2</strong>:<br>
+Reverse engineering it using <em>gdb debugger</em> by run <code>_gdb ./&lt;filename&gt;</code>.  After that, display all the functions of the binary by supply “<em>info functions”</em> in gdb debugger. It will list all the functions.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091565-46461a18-1b30-4aae-be04-8558792014d0.png" alt="31"></p>
+
+<p>From the list of functions gdb echoed, we can see there is a function name <code>_print flag</code> . That is interesting.</p>
+
+<p><strong>Step 3</strong>:<br>
+Now all we need is jump to the function <code>_print flag</code> and the program will print the flag.</p>
+
+<p>So, breakpoint to the entry point function which is <code>_start</code> function. Use b_ for breakpoint and address of the function that we want to break.
+Here the command:
+<code>b *0x080483a0</code></p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091600-cf1fdcdb-0287-4c67-a9d8-71dc75eec941.png" alt="32"></p>
+
+<p><strong>Step 4</strong>:<br>
+After put a breakpoint, execute the program by type <code>run</code> and enter.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091616-b07c046e-4bd8-4b2c-9ee1-5e3eca12ff48.png" alt="33"></p>
+
+<p><strong>Step 5</strong>:<br>
+Now it will break to the address that we’ve been break which is <code>0x080483a0</code>.Now all we need is jump to the function “print flag” and the program will print the flag. Type <code>jump &lt;printflag address&gt;</code> and the program will print the sha256 of the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091626-26215171-3087-49ff-9a07-430f1a4d466b.png" alt="34"></p>
+
+<h1 id="2013-bin-500">2013-bin-500</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091650-f7c8b79a-5f02-49a7-bc01-fd5e73a8bfd2.png" alt="35"></p>
+
+<p><strong>Step 1</strong>:<br>
+Run <code>file</code> command on the binary. The file is PE32 file.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091669-9f1ae3f3-7001-450a-8c34-d4218bdad0bc.png" alt="36"></p>
+
+<p><strong>Step 2</strong>:<br>
+Execute the program and it will ask for the registration key. Try some random key and it will print <code>Invalid key</code>.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091693-e911db81-aa7f-4cf6-937c-0eca41bb961a.png" alt="37"></p>
+
+<p><strong>Step 3</strong>:<br>
+I try open it using IDA, but the binary seems like have been obfuscated. To detect what packer have been use, open the file using <em>PEiD</em> software.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091702-f672a06c-aff2-46a2-b20d-c6c60a92e8a3.png" alt="38"></p>
+
+<p>It display “Microsoft Visual Basic 5.0”.</p>
+
+<p>Googling some Microsoft Visual Basic 5.0 unpacker. It said</p>
+
+<p>“Your program is not packed, but rather compiled as <a href="http://www.woodmann.com/crackz/Tutorials/Vbpcode.htm" rel="noopener noreferrer">Visual Basic P-code</a> or Visual Basic native code. If it’s VB native code, you can use your favorite debugger (OllyDbg, IDA, etc.) to debug it, and IDA to disassemble it. If it’s VB P-code, you can use <a href="http://www.vb-decompiler.org/" rel="noopener noreferrer">VB Decompiler Pro</a> to disassemble/decompile it.”</p>
+
+<p>So compiled as <a href="http://www.woodmann.com/crackz/Tutorials/Vbpcode.htm" rel="noopener noreferrer">Visual Basic P-code.</a> To decompile we must use <a href="http://www.vb-decompiler.org/" rel="noopener noreferrer">VB Decompiler Pro</a>.</p>
+
+<p><strong>Step 4</strong>:<br>
+Decompile it using <em>VB Decompiler Pro</em> and read the codes. On line <code>loc_404D2E</code>, we can see if text = <code>&amp;H289BC</code> it will print “<em>Thank you… bla bla.. “.</em></p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091723-96016fb8-65f5-4a6d-b055-9e4421ee6ae6.png" alt="39"></p>
+
+<p><strong>Step 5</strong>:<br>
+Copy the string, paste it into the text box and click “<em>Submit</em>” and we got the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091730-0e82988c-6f47-40a9-9c93-34b54620000b.png" alt="40"></p>
+
+<h1 id="2013-bin-200">2013-Bin-200</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091744-d1323331-da02-4a07-865e-862a3eec9853.png" alt="41"></p>
+
+<p><strong>Step 1</strong>:<br>
+Execute the program and it will ask for the registration key. Try some random key and it will print “<em>Invalid key.”</em></p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091761-7a8a4b33-8bc0-4238-b8ac-62b44c439b2d.png" alt="42"></p>
+
+<p><strong>Step 2</strong>:<br>
+I try open it using IDA, but the binary seems like have been obfuscated. Open the file using <em>PEiD</em> software.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091793-8cf2aa3e-e026-4d5e-b73d-9f9f1ee1528a.png" alt="43"></p>
+
+<p>So, it was compiled as <a href="http://www.woodmann.com/crackz/Tutorials/Vbpcode.htm" rel="noopener noreferrer">Visual Basic P-code.</a> To decompile we must use <a href="http://www.vb-decompiler.org/" rel="noopener noreferrer">VB Decompiler Pro</a>.</p>
+
+<p><strong>Step 3</strong>:<br>
+Decompile it using <em>VB Decompiler Pro</em> and read the codes. On line <code>loc_404197</code>, we can see if text = <em>“N3f…N3f”</em> it will print “<em>Thank you… bla bla.. “.</em></p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091810-ddedf1cf-3c55-4d9b-a8a3-a8bcac9f0d3c.png" alt="44"></p>
+
+<p><strong>Step 5</strong>:<br>
+Copy the string, paste it into the text box and click “<em>Submit</em>” and we got the flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091816-ab395990-45e7-4d9c-9460-1b3f4aad3fb6.png" alt="45"></p>
+
+<h1 id="2013-bin-100">2013-Bin-100</h1>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091826-ce78b17f-7a68-4196-bd39-d3141a07a41e.png" alt="46"></p>
+
+<p><strong>Step 1</strong>:<br>
+Run <code>file</code> command. It’s an ELF 64-bit.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091843-864b3d2a-707d-4d59-96e8-0023075c31ad.png" alt="47"></p>
+
+<p><strong>Step 2</strong>:<br>
+Because it’s a 64-bit binary, open it using IDA 64-bit. After some exploration into the functions, I saw a string “<em>Is The Password. Good job!</em>” being move into <code>esi</code> register. But, before it being move, the program will call a function <code>_Z4passi</code>.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091853-4df4acc8-fae1-45af-91e1-e18e789d707d.png" alt="48"></p>
+
+<p><strong>Step 3</strong>:<br>
+Double click on the function <code>_Z4passi</code> and I saw a lot of <code>mov</code> instruction into the register <code>[rbp+var_xx]</code>. It’s look like a set of char that being move into the <code>rbp</code>(s).</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091870-4890cd28-2b3b-4299-aabc-2854cd57ca29.png" alt="49"></p>
+
+<p><strong>Step 4</strong>:<br>
+Click on the hexa value, press <em>“R”</em> and it will automatically convert into ascii character. Do it to all values, and we got the secret string!</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091889-c87e224d-c219-4b9f-b889-f5c00ab939c9.png" alt="50"></p>
+
+<p>The flag is <code>Aleph-One</code></p>
+
+<h1 id="2013-bin-50">2013-Bin-50</h1>
+
+<p><strong>Step 1</strong>:<br>
+Execute the file with some random password, and it’s return a string “<em>Nothing to see here.”</em></p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091907-be48d327-e821-4346-865b-83a98d769f87.png" alt="52"></p>
+
+<p><strong>Step 2</strong>:<br>
+After some exploration into the functions, I saw a lot of mov instruction into the register<code>[rbp+var_xx]</code>. It’s look like a set of characters that being move into the <code>rbp</code>s. Click on the hexa value, press <em>“R”</em> and it will automatically convert into ascii character. Do it to all values, and we got the password!</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091916-2336c0e8-105f-4fe8-92dd-ed08aa321ec7.png" alt="53"></p>
+
+<p><strong>Step 3</strong>:<br>
+Try the password, and it will print our sha-256 flag.</p>
+
+<p><img loading="lazy" src="https://user-images.githubusercontent.com/56353946/206091938-d6bb3d37-90c3-4875-9992-85c764add288.png" alt="54"></p>
+</div>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><span>Fareed Fauzi</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
