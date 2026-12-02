@@ -33,45 +33,84 @@
         <h1>Tracking APTs and Cybercriminals with OSINT</h1>
       </header>
       <div class="prose">
-<p>One investigation started with an IP address and ended with a lead on MuddyWater. The thing that connected the two was a debug path buried in a file.</p>
+<p>One investigation started with an IP address and ended with a lead on MuddyWater. The thing that connected the two was a debug path buried in a file. In another case, we already had the malware, but it took a second sandbox to show us how the infection started.</p>
 
-<p>That’s what I like about open-source intelligence (OSINT). A hash, a registry key, or even a strange filename can give you somewhere to go when the first lookup comes back thin. Here are a few cases from my talk where that happened.</p>
+<p>Those are two of the examples I shared in my talk on tracking APTs and cybercriminals through open-source intelligence (OSINT). Here’s what we started with, what turned up, and what each finding actually told us.</p>
 
-<h2 id="from-an-ip-to-muddywater">From an IP to MuddyWater</h2>
-<p>I looked up the IP in VirusTotal and found several documents that had communicated with it. One dropped a Windows executable. The antivirus labels were too generic to tell me much, but the executable contained a distinctive PDB path, a reference to a build-time debug file.</p>
+<h2 id="where-i-start">Where I start</h2>
+<p>I usually start with something from telemetry or a sample: a hash, a filename, an IP, a domain, or a bit of behavior I saw on an endpoint. While reversing a file, I also make a note of unusual strings, debug paths, registry keys, and values in the decrypted configuration. Even a file loaded alongside the main executable can give me a more useful lead than the main file’s name.</p>
 
-<p>That path turned up more samples in VirusTotal. Searching for it on the web led to a Group-IB report that listed the same path in UDPGangster, a backdoor the researchers linked to MuddyWater. The IP got me to the file. The debug path got me to the research. <a href="https://www.group-ib.com/blog/muddywater-infrastructure-malware/">Group-IB’s MuddyWater report</a></p>
+<p>The question decides where I look. For a hash, I want to know whether anyone has seen that exact file. For a domain, I might want the files that contacted it or a record of when it resolved. When I’m trying to identify a family, I look for something distinctive in the code or configuration that I can compare with published research. I keep the source and date with each finding so I can tell when several tools are showing me the same piece of evidence.</p>
+
+<h2 id="from-an-ip-to-muddywater">1. From an IP to MuddyWater</h2>
+<p>I opened the IP in VirusTotal and checked the usual places: vendor detections, historical DNS resolutions, and community comments. The labels and comments didn’t give me much to work with. The <strong>Communicating Files</strong> section did. Several malicious documents had contacted the IP, and one of them dropped a Windows executable.</p>
+
+<p>The executable contained a PDB path, a reference to a debug file left over from the build. Looking for that path in VirusTotal’s file metadata turned up more samples. One had been dropped and executed by a different document. That gave me another document-to-executable relationship to compare with the first one.</p>
+
+<figure>
+  <img src="/assets/images/osint-threat-tracking/virustotal-pdb-matches.png" alt="VirusTotal metadata search showing three files associated with the same PDB path" width="1170" height="545" loading="lazy">
+  <figcaption>Searching file metadata for the debug path turned up three matches.</figcaption>
+</figure>
+
+<p>A web search for the path led to a Group-IB report that listed it in UDPGangster, a backdoor the researchers linked to MuddyWater. I checked ThreatBook as well for additional context. I’d describe the result as a link to published MuddyWater research, with the shared path and related samples as the supporting evidence. An IP address can be reused, so I wouldn’t make the attribution from the IP alone. <a href="https://www.group-ib.com/blog/muddywater-infrastructure-malware/">Group-IB’s MuddyWater report</a></p>
 
 <figure>
   <img src="/assets/images/osint-threat-tracking/pdb-search.png" alt="A search for the executable’s PDB path returns Group-IB’s MuddyWater report" width="988" height="385" loading="lazy">
-  <figcaption>The PDB path led straight to the published report.</figcaption>
+  <figcaption>The same debug path appeared in Group-IB’s UDPGangster analysis.</figcaption>
 </figure>
 
-<h2 id="a-registry-key-with-a-history">A registry key with a history</h2>
-<p>In another case, I found an unusual registry key while looking through a decrypted malware configuration. The exact value appeared in earlier OceanLotus research. That gave me something specific to compare with the sample instead of trying to make sense of another generic detection name.</p>
+<p>The same approach works when I have a list of unknown hashes. I look up the ones already seen in VirusTotal and follow their file or network relationships. If a vendor uses a distinctive family name, I check it against community notes, sandbox behavior, or a write-up before putting it in my own notes. When VirusTotal has little context, public threat feeds, research blogs, and public code search are worth a look.</p>
+
+<h2 id="a-registry-key-with-a-history">2. From a registry key to OceanLotus</h2>
+<p>While reversing an unknown sample, I decrypted its configuration and found an unusual registry key. The whole key was specific enough to search as a single string. It showed up in an earlier OceanLotus analysis, alongside other indicators from that investigation.</p>
+
+<p>That result gave me a place to continue the analysis. I could check what role the registry entry played in the earlier sample and compare that with how my sample used it. The exact string was more useful than searching for a broad behavior like “writes to the registry,” which applies to plenty of malware and legitimate software.</p>
 
 <figure>
   <img src="/assets/images/osint-threat-tracking/oceanlotus-registry.png" alt="A registry entry is highlighted in a table of OceanLotus indicators" width="1214" height="469" loading="lazy">
-  <figcaption>The registry entry stood out among the other indicators.</figcaption>
+  <figcaption>The earlier research listed the registry entry we found in the decrypted configuration.</figcaption>
 </figure>
 
-<h2 id="finding-the-start-of-an-infection">Finding the start of an infection</h2>
-<p>We found a remote access trojan on a victim endpoint and traced it to a domain. VirusTotal showed a PowerShell script contacting the same domain, but the file relationships didn’t show how the script had started.</p>
+<h2 id="finding-the-start-of-an-infection">3. From a domain to the start of an infection</h2>
+<p>We found an unknown remote access trojan on a victim endpoint. During analysis, the trojan contacted a domain generated by its domain generation algorithm. VirusTotal gave us several files to look at, including a PowerShell script that contacted the same domain. We still had a gap in the timeline. What had caused the script to run?</p>
 
-<p>Searching for the domain in ANY.RUN turned up a sandbox run that captured the missing first step, a ClickFix page. The pieces now fit together. The page led to PowerShell execution, and the chain ended with the trojan we’d found on the endpoint.</p>
+<p>I searched the same domain in ANY.RUN. A sandbox run there included a ClickFix page, a lure designed to trick someone into running a command. The run recorded the same PowerShell activity we’d seen in the VirusTotal results. That let us put the pieces in order: the lure came first, PowerShell followed, and the chain ended with the trojan we’d recovered.</p>
 
-<h2 id="finding-related-samples-with-yara">Finding related samples with YARA</h2>
-<p>When I’m unsure which family a file belongs to, I look for public YARA rules that match its characteristics. VirusTotal’s Crowdsourced YARA Hub, GitHub, and YARAify are useful starting points. A match gives me a set of files to compare. I check what triggered the rule and whether the samples actually share the same behavior or code.</p>
+<p>Both services had evidence for the investigation. The file relationships showed which artifacts shared the domain, and the sandbox run showed how those artifacts fit into an execution timeline. I use that distinction when I’m deciding where to check next.</p>
+
+<h2 id="finding-related-samples-with-yara">4. From a YARA rule to related samples</h2>
+<p>When I have an unfamiliar file and want to find related samples, I start by looking for public YARA rules on VirusTotal’s Crowdsourced YARA Hub, GitHub, or YARAify. I read the rule first. A rule that matches a common packer can return a lot of files from different families. A rule built around several distinctive strings or code features gives me a smaller set to investigate.</p>
 
 <figure>
   <img src="/assets/images/osint-threat-tracking/yara-hub.png" alt="The VirusTotal Crowdsourced YARA Hub showing searchable community rules" width="952" height="727" loading="lazy">
-  <figcaption>VirusTotal’s Crowdsourced YARA Hub is one place to find rules for comparison.</figcaption>
+  <figcaption>The Crowdsourced YARA Hub is one place to see what other researchers have already written rules for.</figcaption>
 </figure>
 
-<h2 id="looking-beyond-the-file">Looking beyond the file</h2>
-<p>Some clues are outside the sample altogether. A fake Touch ’n Go rewards page sent stolen information to a Telegram bot. In another investigation, an exposed directory held scripts and notes that helped explain how an operation worked. And when I’m looking at related servers, I compare details like certificates, page titles, and service banners. One shared detail can be a coincidence, especially on shared hosting.</p>
+<p>VirusTotal’s Retrohunt can look back across its dataset for historical matches, while Livehunt can flag new submissions. I compare a few of the results before I use a rule’s family label. Do the files share the same code, configuration layout, or behavior? Did all the matches come from one common string? A quick content search can help test whether a candidate string is common before I spend time building a rule around it.</p>
 
-<p>When a search stalls, I go back to the evidence and ask what detail I haven’t looked up yet. The best lead is often something ordinary that happens to be distinctive enough to connect two pieces of the same story.</p>
+<p>I also check similarity signals such as shared code blocks, import hashes, icons, or fuzzy hashes. An icon might tell me two files reuse the same disguise. Shared code and a similar configuration tell me more about whether the samples are related. If a hit leads to another sample worth reversing, that’s useful even when the family is still unclear.</p>
+
+<h2 id="looking-beyond-the-file">5. From a phishing page to its reporting channel</h2>
+<p>One campaign used Touch ’n Go rewards as the lure. It asked people to redeem points and then presented screens made to resemble FPX, banking apps, and card payment forms. Looking at the page source showed where the submitted information went: a Telegram bot.</p>
+
+<p>That finding gave the investigation a campaign-level clue. Similar-looking pages might reuse a template, so the look of the form only gets you so far. A shared reporting destination, backed up by the page source and the same lure, gives you a stronger reason to investigate the pages together.</p>
+
+<h2 id="what-exposed-directories-revealed">6. What exposed directories revealed</h2>
+<p>In one case, suspicious infrastructure showed up in an open-directory index. The directory associated with the VibeDragon investigation contained scripts, backdoor source code, wordlists, and operational notes. The material gave more context to an operation aimed at Malaysian government entities, including what the operator had prepared and what the recovered artifacts suggested they had been doing.</p>
+
+<p>A separate case began with a search for Malaysian education domains. We found an exposed directory with tools, logs, and files associated with a framework called Hephaestus. The logs pointed to activity across multiple countries and sectors. I treat the file list and the logs as different kinds of evidence. A toolkit in a directory shows what was available. A log can show activity, but a domain mentioned in it still needs corroboration before I call it a confirmed compromise.</p>
+
+<h2 id="from-one-server-to-an-infrastructure-cluster">7. From one server to an infrastructure cluster</h2>
+<p>When I’m looking for infrastructure related to a known server, I start with the features I can compare across records. A page title or HTTP response header can reveal that two hosts expose the same software. A TLS certificate, favicon, or service banner can give me another clue. DNS history helps when the infrastructure has moved or is already offline.</p>
+
+<p>In the talk I used ARTEX, Havoc, Cobalt Strike, and AsyncRAT to illustrate different kinds of fingerprints. Each fingerprint gives a different kind of lead. A product banner can help identify the software, while a reused certificate or a matching set of unusual details may narrow the set of hosts worth reviewing. I check dates and look at the rest of the service before grouping them. Shared hosting and default configurations can produce convincing-looking matches.</p>
+
+<p>We used the same idea in a Malaysian scam investigation. The operators advertised services such as appliance repair and domestic help through Facebook and WhatsApp. A favicon associated with one reported site led to other candidate domains. Those matches gave us pages to review for the same scam before reporting them for blocking.</p>
+
+<h2 id="what-i-keep-in-my-notes">What I keep in my notes</h2>
+<p>I write down the observation that got me to each new result. For MuddyWater, that was the debug path. For the ClickFix case, it was the script’s activity in a sandbox timeline. For the scam sites, it was a shared favicon followed by a review of the pages. Keeping that trail makes it easier for someone else to check the work and for me to come back to it later.</p>
+
+<p>When a search stalls, I go back to the sample or the telemetry and pick a detail I haven’t checked yet. A small artifact can change the direction of a case, especially when I can verify it against independent evidence.</p>
       </div>
     </article>
   </main>
