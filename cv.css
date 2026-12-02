@@ -85,8 +85,8 @@
 .cv-panel li + li { margin-top: .32em; }
 
 .cv-timeline { display: grid; gap: 14px; padding-left: 19px; border-left: 1px solid var(--cv-edge); }
-.cv-role { position: relative; scroll-margin-top: 20px; }
-.cv-role::before {
+.cv-role, .cv-event { position: relative; scroll-margin-top: 20px; }
+.cv-role::before, .cv-event::before {
   content: "";
   position: absolute;
   top: 26px;
@@ -105,11 +105,23 @@
 .cv-details summary .icon { width: .75em; margin-right: 5px; }
 .cv-details[open] summary .icon { transform: rotate(180deg); }
 .cv-details ul { margin-bottom: 0; }
+.cv-year-timeline { margin: 0; list-style: none; }
+.cv-event {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px 22px;
+}
+.cv-year { color: var(--cv-accent); font: 600 .85rem/1.5 var(--mono); }
+.cv-event-content :is(p, ul) { margin-block: 0; }
+.cv-event-content ul { padding-inline-start: 1.1em; }
+.cv-achievements > div > h3 { margin: 0 0 12px; font-size: 1.08rem; }
+
 .cv-footer { margin-top: 56px; border-top: 1px solid var(--cv-edge); color: var(--pale); font-size: .84rem; }
 
 @media (max-width: 750px) {
   .cv-page .wrap { width: calc(100% - 36px); }
-  .cv-hero, .cv-grid { grid-template-columns: 1fr; }
+  .cv-hero, .cv-grid, .cv-event { grid-template-columns: 1fr; }
   .cv-header { align-items: flex-start; }
   .cv-header nav { justify-content: flex-end; gap: 8px 12px; }
   .cv-stats { grid-template-columns: repeat(2, 1fr); }
@@ -123,6 +135,6 @@
   .cv-page .wrap { width: 100%; }
   .cv-hero { display: block; padding-block: 0 16px; }
   .cv-hero h1, .cv-hero h1 span { color: #111; background: none; -webkit-text-fill-color: currentColor; }
-  .cv-page :is(.eyebrow, .cv-lead, .cv-company, .post-meta, .prose, .prose a, .prose h3, .cv-stats dt, .cv-stats dd) { color: #222; }
+  .cv-page :is(.eyebrow, .cv-lead, .cv-company, .post-meta, .prose, .prose a, .prose h3, .cv-stats dt, .cv-stats dd, .cv-year) { color: #222; }
   .cv-panel, .cv-stats { background: none; }
 }
