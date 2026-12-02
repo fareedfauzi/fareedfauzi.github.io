@@ -33,14 +33,19 @@
         <h1>Tracking APTs and Cybercriminals with OSINT</h1>
       </header>
       <div class="prose">
-<p>One investigation started with an IP address and ended with a lead on MuddyWater. The thing that connected the two was a debug path buried in a file. In another case, we already had the malware, but it took a second sandbox to show us how the infection started.</p>
+<h2 id="where-i-start">Introduction</h2>
+<p>“Which APT group is this?” That was the question in the message. The lead was an IP address that had turned up in an investigation. I put it into VirusTotal and got a few detections, some old DNS records, and a community comment. I still had no idea who was behind it.</p>
 
-<p>Those are two of the examples I shared in my talk on tracking APTs and cybercriminals through open-source intelligence (OSINT). Here’s what we started with, what turned up, and what each finding actually told us.</p>
+<p>One tab had something I could follow. Under <strong>Communicating Files</strong> were a few documents that had contacted the address. One dropped a Windows executable. That file had a debug path in it, so I took the path out of VirusTotal and searched for it on the web. There it was again, this time in a research report that explained what the file was and where it had turned up before.</p>
 
-<h2 id="where-i-start">Where I start</h2>
-<p>I usually start with something from telemetry or a sample: a hash, a filename, an IP, a domain, or a bit of behavior I saw on an endpoint. While reversing a file, I also make a note of unusual strings, debug paths, registry keys, and values in the decrypted configuration. Even a file loaded alongside the main executable can give me a more useful lead than the main file’s name.</p>
+<p>By then, the question had changed. I could ask whether the file from our investigation matched the malware in the report and what else the two cases had in common. That’s where open-source intelligence (OSINT) fits into my work on Kaspersky’s Global Research and Analysis Team. We get one part of the story from telemetry or from reversing a sample. Public reports, sandboxes, DNS history, and other people’s research help us fill in what happened around it.</p>
 
-<p>The question decides where I look. For a hash, I want to know whether anyone has seen that exact file. For a domain, I might want the files that contacted it or a record of when it resolved. When I’m trying to identify a family, I look for something distinctive in the code or configuration that I can compare with published research. I keep the source and date with each finding so I can tell when several tools are showing me the same piece of evidence.</p>
+<p>Sometimes the useful clue is a hash or a domain. Sometimes it’s a filename I nearly skipped over, a registry value from a decrypted configuration, or a line in a sandbox log. I keep the original artifact and the source of each match in my notes. That gives me something to check when two sources disagree or turn out to be repeating the same report.</p>
+
+<figure>
+  <a href="/assets/images/osint-threat-tracking/operational-threat-intelligence.png"><img src="/assets/images/osint-threat-tracking/operational-threat-intelligence.png" alt="The talk’s workflow starts with telemetry and open sources, then turns those observations into intelligence an analyst can use." width="2046" height="768" loading="lazy"></a>
+  <figcaption>The talk’s workflow starts with telemetry and open sources, then turns those observations into intelligence an analyst can use.</figcaption>
+</figure>
 
 <h2 id="from-an-ip-to-muddywater">1. From an IP to MuddyWater</h2>
 <p>I opened the IP in VirusTotal and checked the usual places: vendor detections, historical DNS resolutions, and community comments. The labels and comments didn’t give me much to work with. The <strong>Communicating Files</strong> section did. Several malicious documents had contacted the IP, and one of them dropped a Windows executable.</p>
@@ -61,8 +66,112 @@
 
 <p>The same approach works when I have a list of unknown hashes. I look up the ones already seen in VirusTotal and follow their file or network relationships. If a vendor uses a distinctive family name, I check it against community notes, sandbox behavior, or a write-up before putting it in my own notes. When VirusTotal has little context, public threat feeds, research blogs, and public code search are worth a look.</p>
 
+<details class="article-gallery">
+  <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Screenshots from the IP and hash investigations (25)</summary>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-30.png"><img src="/assets/images/osint-threat-tracking/deck-30.png" alt="Historical DNS resolutions for the starting IP in VirusTotal" width="702" height="204" loading="lazy"></a>
+  <figcaption>Historical DNS resolutions for the starting IP in VirusTotal</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-31.png"><img src="/assets/images/osint-threat-tracking/deck-31.png" alt="Documents and other files associated with the starting IP" width="764" height="395" loading="lazy"></a>
+  <figcaption>Documents and other files associated with the starting IP</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-32.png"><img src="/assets/images/osint-threat-tracking/deck-32.png" alt="Files dropped during execution of the document" width="829" height="489" loading="lazy"></a>
+  <figcaption>Files dropped during execution of the document</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-33.png"><img src="/assets/images/osint-threat-tracking/deck-33.png" alt="Vendor detections for one of the files" width="1317" height="504" loading="lazy"></a>
+  <figcaption>Vendor detections for one of the files</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-34.png"><img src="/assets/images/osint-threat-tracking/deck-34.png" alt="A community comment accompanying the VirusTotal result" width="966" height="401" loading="lazy"></a>
+  <figcaption>A community comment accompanying the VirusTotal result</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-35.png"><img src="/assets/images/osint-threat-tracking/deck-35.png" alt="The PDB path in the executable’s metadata" width="827" height="395" loading="lazy"></a>
+  <figcaption>The PDB path in the executable’s metadata</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-36.png"><img src="/assets/images/osint-threat-tracking/deck-36.png" alt="File metadata search using the debug path" width="1191" height="459" loading="lazy"></a>
+  <figcaption>File metadata search using the debug path</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-38.png"><img src="/assets/images/osint-threat-tracking/deck-38.png" alt="Execution parents for one of the related samples" width="924" height="294" loading="lazy"></a>
+  <figcaption>Execution parents for one of the related samples</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-40.png"><img src="/assets/images/osint-threat-tracking/deck-40.png" alt="The UDPGangster entry from Group-IB’s MuddyWater report" width="1060" height="201" loading="lazy"></a>
+  <figcaption>The UDPGangster entry from Group-IB’s MuddyWater report</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-41.png"><img src="/assets/images/osint-threat-tracking/deck-41.png" alt="The same IP in ThreatBook" width="1545" height="879" loading="lazy"></a>
+  <figcaption>The same IP in ThreatBook</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-42.png"><img src="/assets/images/osint-threat-tracking/deck-42.png" alt="VirusTotal search with multiple hashes" width="940" height="520" loading="lazy"></a>
+  <figcaption>VirusTotal search with multiple hashes</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-43.png"><img src="/assets/images/osint-threat-tracking/deck-43.png" alt="The starting list of unknown hashes" width="429" height="629" loading="lazy"></a>
+  <figcaption>The starting list of unknown hashes</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-44.png"><img src="/assets/images/osint-threat-tracking/deck-44.png" alt="Matching files found in VirusTotal" width="1549" height="708" loading="lazy"></a>
+  <figcaption>Matching files found in VirusTotal</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-45.png"><img src="/assets/images/osint-threat-tracking/deck-45.png" alt="A sample association that leads to additional context" width="1101" height="598" loading="lazy"></a>
+  <figcaption>A sample association that leads to additional context</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-46.png"><img src="/assets/images/osint-threat-tracking/deck-46.png" alt="The threat report surfaced by the sample lookup" width="1574" height="959" loading="lazy"></a>
+  <figcaption>The threat report surfaced by the sample lookup</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-47.png"><img src="/assets/images/osint-threat-tracking/deck-47.png" alt="Vendor labels for one sample" width="1440" height="820" loading="lazy"></a>
+  <figcaption>Vendor labels for one sample</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-48.png"><img src="/assets/images/osint-threat-tracking/deck-48.png" alt="Community notes on a matching sample" width="893" height="685" loading="lazy"></a>
+  <figcaption>Community notes on a matching sample</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-49.png"><img src="/assets/images/osint-threat-tracking/deck-49.png" alt="Infrastructure contacted by a matching sample" width="945" height="721" loading="lazy"></a>
+  <figcaption>Infrastructure contacted by a matching sample</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-50.png"><img src="/assets/images/osint-threat-tracking/deck-50.png" alt="A second public threat intelligence lookup" width="1920" height="945" loading="lazy"></a>
+  <figcaption>A second public threat intelligence lookup</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-51.png"><img src="/assets/images/osint-threat-tracking/deck-51.png" alt="A public threat intelligence record with additional context" width="1920" height="945" loading="lazy"></a>
+  <figcaption>A public threat intelligence record with additional context</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-52.png"><img src="/assets/images/osint-threat-tracking/deck-52.png" alt="Web search results for an artifact" width="1105" height="902" loading="lazy"></a>
+  <figcaption>Web search results for an artifact</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-53.png"><img src="/assets/images/osint-threat-tracking/deck-53.png" alt="A public research post with supporting material" width="669" height="831" loading="lazy"></a>
+  <figcaption>A public research post with supporting material</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-54.png"><img src="/assets/images/osint-threat-tracking/deck-54.png" alt="Public code search results for a matching artifact" width="1105" height="777" loading="lazy"></a>
+  <figcaption>Public code search results for a matching artifact</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-55.png"><img src="/assets/images/osint-threat-tracking/deck-55.png" alt="An indicator match in a public GitHub repository" width="1045" height="874" loading="lazy"></a>
+  <figcaption>An indicator match in a public GitHub repository</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-56.png"><img src="/assets/images/osint-threat-tracking/deck-56.png" alt="An IP address lookup in AlienVault OTX" width="1218" height="944" loading="lazy"></a>
+  <figcaption>An IP address lookup in AlienVault OTX</figcaption>
+</figure>
+</details>
+
 <h2 id="a-registry-key-with-a-history">2. From a registry key to OceanLotus</h2>
-<p>While reversing an unknown sample, I decrypted its configuration and found an unusual registry key. The whole key was specific enough to search as a single string. It showed up in an earlier OceanLotus analysis, alongside other indicators from that investigation.</p>
+<p>While reversing an unknown sample, I decrypted its configuration and found an unusual registry key. I copied the full key into a search. An earlier OceanLotus analysis came back with the same value in its indicator table.</p>
 
 <p>That result gave me a place to continue the analysis. I could check what role the registry entry played in the earlier sample and compare that with how my sample used it. The exact string was more useful than searching for a broad behavior like “writes to the registry,” which applies to plenty of malware and legitimate software.</p>
 
@@ -71,12 +180,40 @@
   <figcaption>The earlier research listed the registry entry we found in the decrypted configuration.</figcaption>
 </figure>
 
+<details class="article-gallery">
+  <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Screenshots from the OceanLotus investigation (2)</summary>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-57.png"><img src="/assets/images/osint-threat-tracking/deck-57.png" alt="The decrypted configuration and registry artifact during analysis" width="1174" height="681" loading="lazy"></a>
+  <figcaption>The decrypted configuration and registry artifact during analysis</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-58.png"><img src="/assets/images/osint-threat-tracking/deck-58.png" alt="Search results pointing to earlier OceanLotus research" width="880" height="678" loading="lazy"></a>
+  <figcaption>Search results pointing to earlier OceanLotus research</figcaption>
+</figure>
+</details>
+
 <h2 id="finding-the-start-of-an-infection">3. From a domain to the start of an infection</h2>
 <p>We found an unknown remote access trojan on a victim endpoint. During analysis, the trojan contacted a domain generated by its domain generation algorithm. VirusTotal gave us several files to look at, including a PowerShell script that contacted the same domain. We still had a gap in the timeline. What had caused the script to run?</p>
 
 <p>I searched the same domain in ANY.RUN. A sandbox run there included a ClickFix page, a lure designed to trick someone into running a command. The run recorded the same PowerShell activity we’d seen in the VirusTotal results. That let us put the pieces in order: the lure came first, PowerShell followed, and the chain ended with the trojan we’d recovered.</p>
 
-<p>Both services had evidence for the investigation. The file relationships showed which artifacts shared the domain, and the sandbox run showed how those artifacts fit into an execution timeline. I use that distinction when I’m deciding where to check next.</p>
+<p>I’d spent the first part of the investigation looking at a list of files. The sandbox put those files in order. Once I could see the page, the script, and the network activity in the same run, I knew where to start the timeline.</p>
+
+<details class="article-gallery">
+  <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Screenshots from the infection timeline (3)</summary>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-61.png"><img src="/assets/images/osint-threat-tracking/deck-61.png" alt="Related samples surfaced by the VirusTotal search" width="575" height="490" loading="lazy"></a>
+  <figcaption>Related samples surfaced by the VirusTotal search</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-62.png"><img src="/assets/images/osint-threat-tracking/deck-62.png" alt="VirusTotal relationships for the domain" width="873" height="610" loading="lazy"></a>
+  <figcaption>VirusTotal relationships for the domain</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-63.png"><img src="/assets/images/osint-threat-tracking/deck-63.png" alt="Files observed communicating with the domain" width="1158" height="432" loading="lazy"></a>
+  <figcaption>Files observed communicating with the domain</figcaption>
+</figure>
+</details>
 
 <h2 id="finding-related-samples-with-yara">4. From a YARA rule to related samples</h2>
 <p>When I have an unfamiliar file and want to find related samples, I start by looking for public YARA rules on VirusTotal’s Crowdsourced YARA Hub, GitHub, or YARAify. I read the rule first. A rule that matches a common packer can return a lot of files from different families. A rule built around several distinctive strings or code features gives me a smaller set to investigate.</p>
@@ -90,15 +227,123 @@
 
 <p>I also check similarity signals such as shared code blocks, import hashes, icons, or fuzzy hashes. An icon might tell me two files reuse the same disguise. Shared code and a similar configuration tell me more about whether the samples are related. If a hit leads to another sample worth reversing, that’s useful even when the family is still unclear.</p>
 
+<details class="article-gallery">
+  <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Screenshots from the YARA and similarity searches (16)</summary>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-69.png"><img src="/assets/images/osint-threat-tracking/deck-69.png" alt="Public sample reporting with file indicators" width="588" height="321" loading="lazy"></a>
+  <figcaption>Public sample reporting with file indicators</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-70.png"><img src="/assets/images/osint-threat-tracking/deck-70.png" alt="A public research post sharing a newly found sample" width="593" height="411" loading="lazy"></a>
+  <figcaption>A public research post sharing a newly found sample</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-71.png"><img src="/assets/images/osint-threat-tracking/deck-71.png" alt="A public report connecting files and infrastructure" width="587" height="270" loading="lazy"></a>
+  <figcaption>A public report connecting files and infrastructure</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-72.png"><img src="/assets/images/osint-threat-tracking/deck-72.png" alt="A public post showing additional malware artifacts" width="601" height="424" loading="lazy"></a>
+  <figcaption>A public post showing additional malware artifacts</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-74.png"><img src="/assets/images/osint-threat-tracking/deck-74.png" alt="The rule listing in VirusTotal’s Crowdsourced YARA Hub" width="492" height="754" loading="lazy"></a>
+  <figcaption>The rule listing in VirusTotal’s Crowdsourced YARA Hub</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-75.png"><img src="/assets/images/osint-threat-tracking/deck-75.png" alt="Viewing a community rule in VirusTotal" width="1581" height="764" loading="lazy"></a>
+  <figcaption>Viewing a community rule in VirusTotal</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-76.png"><img src="/assets/images/osint-threat-tracking/deck-76.png" alt="Searching GitHub for public YARA rules" width="1235" height="822" loading="lazy"></a>
+  <figcaption>Searching GitHub for public YARA rules</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-77.png"><img src="/assets/images/osint-threat-tracking/deck-77.png" alt="Public YARA results in YARAify" width="1334" height="689" loading="lazy"></a>
+  <figcaption>Public YARA results in YARAify</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-78.png"><img src="/assets/images/osint-threat-tracking/deck-78.png" alt="A sample-matching YARA rule shown in the talk" width="977" height="705" loading="lazy"></a>
+  <figcaption>A sample-matching YARA rule shown in the talk</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-79.png"><img src="/assets/images/osint-threat-tracking/deck-79.png" alt="The rule in VirusTotal’s hunting interface" width="1030" height="499" loading="lazy"></a>
+  <figcaption>The rule in VirusTotal’s hunting interface</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-80.png"><img src="/assets/images/osint-threat-tracking/deck-80.png" alt="Files returned by the hunt" width="1512" height="872" loading="lazy"></a>
+  <figcaption>Files returned by the hunt</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-81.png"><img src="/assets/images/osint-threat-tracking/deck-81.png" alt="VirusTotal hunting views for reviewing matches" width="1034" height="745" loading="lazy"></a>
+  <figcaption>VirusTotal hunting views for reviewing matches</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-82.png"><img src="/assets/images/osint-threat-tracking/deck-82.png" alt="VirusTotal’s similarity options for a file" width="1513" height="933" loading="lazy"></a>
+  <figcaption>VirusTotal’s similarity options for a file</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-83.png"><img src="/assets/images/osint-threat-tracking/deck-83.png" alt="Files returned by a similarity search" width="1201" height="729" loading="lazy"></a>
+  <figcaption>Files returned by a similarity search</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-84.png"><img src="/assets/images/osint-threat-tracking/deck-84.png" alt="Matching files found by a content search" width="917" height="687" loading="lazy"></a>
+  <figcaption>Matching files found by a content search</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-85.png"><img src="/assets/images/osint-threat-tracking/deck-85.png" alt="Another example of matching file content" width="892" height="820" loading="lazy"></a>
+  <figcaption>Another example of matching file content</figcaption>
+</figure>
+</details>
+
 <h2 id="looking-beyond-the-file">5. From a phishing page to its reporting channel</h2>
 <p>One campaign used Touch ’n Go rewards as the lure. It asked people to redeem points and then presented screens made to resemble FPX, banking apps, and card payment forms. Looking at the page source showed where the submitted information went: a Telegram bot.</p>
 
 <p>That finding gave the investigation a campaign-level clue. Similar-looking pages might reuse a template, so the look of the form only gets you so far. A shared reporting destination, backed up by the page source and the same lure, gives you a stronger reason to investigate the pages together.</p>
 
+<details class="article-gallery">
+  <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Screenshots from the Touch ’n Go phishing case (5)</summary>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-90.png"><img src="/assets/images/osint-threat-tracking/deck-90.png" alt="The fake Touch ’n Go rewards redemption screen" width="1911" height="987" loading="lazy"></a>
+  <figcaption>The fake Touch ’n Go rewards redemption screen</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-91.png"><img src="/assets/images/osint-threat-tracking/deck-91.png" alt="A fake banking sign-in screen in the phishing flow" width="1926" height="991" loading="lazy"></a>
+  <figcaption>A fake banking sign-in screen in the phishing flow</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-92.png"><img src="/assets/images/osint-threat-tracking/deck-92.png" alt="The fake FPX bank selection screen" width="1922" height="994" loading="lazy"></a>
+  <figcaption>The fake FPX bank selection screen</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-93.png"><img src="/assets/images/osint-threat-tracking/deck-93.png" alt="The card payment form in the phishing flow" width="1920" height="951" loading="lazy"></a>
+  <figcaption>The card payment form in the phishing flow</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-99.png"><img src="/assets/images/osint-threat-tracking/deck-99.png" alt="Aggregate counts grouped by bank or payment service" width="1281" height="710" loading="lazy"></a>
+  <figcaption>Aggregate counts grouped by bank or payment service</figcaption>
+</figure>
+</details>
+
 <h2 id="what-exposed-directories-revealed">6. What exposed directories revealed</h2>
 <p>In one case, suspicious infrastructure showed up in an open-directory index. The directory associated with the VibeDragon investigation contained scripts, backdoor source code, wordlists, and operational notes. The material gave more context to an operation aimed at Malaysian government entities, including what the operator had prepared and what the recovered artifacts suggested they had been doing.</p>
 
-<p>A separate case began with a search for Malaysian education domains. We found an exposed directory with tools, logs, and files associated with a framework called Hephaestus. The logs pointed to activity across multiple countries and sectors. I treat the file list and the logs as different kinds of evidence. A toolkit in a directory shows what was available. A log can show activity, but a domain mentioned in it still needs corroboration before I call it a confirmed compromise.</p>
+<p>A separate case began with a search for Malaysian education domains. We found an exposed directory with tools, logs, and files associated with a framework called Hephaestus. The logs pointed to activity across multiple countries and sectors. The filenames made it look like the operator had a lot going on. The logs gave us a better idea of what had actually run. Even then, a domain in a log could have come from a scan, so I’d need more evidence before calling it a compromise.</p>
+
+<details class="article-gallery">
+  <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Screenshots from open-directory research (3)</summary>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-101.png"><img src="/assets/images/osint-threat-tracking/deck-101.png" alt="A threat intelligence index showing files from an exposed directory" width="1425" height="776" loading="lazy"></a>
+  <figcaption>A threat intelligence index showing files from an exposed directory</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-102.png"><img src="/assets/images/osint-threat-tracking/deck-102.png" alt="Directory entries and tags displayed by an open-directory index" width="592" height="723" loading="lazy"></a>
+  <figcaption>Directory entries and tags displayed by an open-directory index</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-108.png"><img src="/assets/images/osint-threat-tracking/deck-108.png" alt="An indexed listing showing the mix of files in the second case" width="559" height="688" loading="lazy"></a>
+  <figcaption>An indexed listing showing the mix of files in the second case</figcaption>
+</figure>
+</details>
 
 <h2 id="from-one-server-to-an-infrastructure-cluster">7. From one server to an infrastructure cluster</h2>
 <p>When I’m looking for infrastructure related to a known server, I start with the features I can compare across records. A page title or HTTP response header can reveal that two hosts expose the same software. A TLS certificate, favicon, or service banner can give me another clue. DNS history helps when the infrastructure has moved or is already offline.</p>
@@ -106,6 +351,46 @@
 <p>In the talk I used ARTEX, Havoc, Cobalt Strike, and AsyncRAT to illustrate different kinds of fingerprints. Each fingerprint gives a different kind of lead. A product banner can help identify the software, while a reused certificate or a matching set of unusual details may narrow the set of hosts worth reviewing. I check dates and look at the rest of the service before grouping them. Shared hosting and default configurations can produce convincing-looking matches.</p>
 
 <p>We used the same idea in a Malaysian scam investigation. The operators advertised services such as appliance repair and domestic help through Facebook and WhatsApp. A favicon associated with one reported site led to other candidate domains. Those matches gave us pages to review for the same scam before reporting them for blocking.</p>
+
+<details class="article-gallery">
+  <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Screenshots from infrastructure and scam-domain searches (9)</summary>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-121.jpeg"><img src="/assets/images/osint-threat-tracking/deck-121.jpeg" alt="The ARTEX interface title as it appears in public source code" width="680" height="623" loading="lazy"></a>
+  <figcaption>The ARTEX interface title as it appears in public source code</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-122.png"><img src="/assets/images/osint-threat-tracking/deck-122.png" alt="Search results for hosts with an ARTEX title" width="1920" height="945" loading="lazy"></a>
+  <figcaption>Search results for hosts with an ARTEX title</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-123.png"><img src="/assets/images/osint-threat-tracking/deck-123.png" alt="Infrastructure search results for a Havoc fingerprint" width="1254" height="917" loading="lazy"></a>
+  <figcaption>Infrastructure search results for a Havoc fingerprint</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-124.png"><img src="/assets/images/osint-threat-tracking/deck-124.png" alt="Search results for a Cobalt Strike-related header or title" width="1182" height="859" loading="lazy"></a>
+  <figcaption>Search results for a Cobalt Strike-related header or title</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-125.png"><img src="/assets/images/osint-threat-tracking/deck-125.png" alt="Results grouped by a TLS certificate attribute" width="1370" height="935" loading="lazy"></a>
+  <figcaption>Results grouped by a TLS certificate attribute</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-126.png"><img src="/assets/images/osint-threat-tracking/deck-126.png" alt="Hosts returned by a favicon search in FOFA" width="1920" height="945" loading="lazy"></a>
+  <figcaption>Hosts returned by a favicon search in FOFA</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-127.png"><img src="/assets/images/osint-threat-tracking/deck-127.png" alt="A second infrastructure search for the favicon" width="1920" height="945" loading="lazy"></a>
+  <figcaption>A second infrastructure search for the favicon</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-131.png"><img src="/assets/images/osint-threat-tracking/deck-131.png" alt="VirusTotal’s record for a domain in the service scam" width="1106" height="598" loading="lazy"></a>
+  <figcaption>VirusTotal’s record for a domain in the service scam</figcaption>
+</figure>
+<figure>
+  <a href="/assets/images/osint-threat-tracking/deck-132.png"><img src="/assets/images/osint-threat-tracking/deck-132.png" alt="Candidate domains returned by the shared favicon search" width="1116" height="930" loading="lazy"></a>
+  <figcaption>Candidate domains returned by the shared favicon search</figcaption>
+</figure>
+</details>
 
 <h2 id="what-i-keep-in-my-notes">What I keep in my notes</h2>
 <p>I write down the observation that got me to each new result. For MuddyWater, that was the debug path. For the ClickFix case, it was the script’s activity in a sandbox timeline. For the scam sites, it was a shared favicon followed by a review of the pages. Keeping that trail makes it easier for someone else to check the work and for me to come back to it later.</p>
