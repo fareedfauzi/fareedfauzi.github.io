@@ -260,23 +260,3 @@ nav a[aria-current="page"] { color: var(--white); text-decoration: underline; te
   .post-contents[open] { width: min(320px, calc(100vw - 32px)); }
   .reading:has(.has-contents) { padding-bottom: 76px; }
 }
-
-.prose .article-gallery {
-  margin-block: 1.5em;
-  padding: .65em 1em;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgb(42 30 77 / 35%);
-}
-
-.article-gallery summary {
-  cursor: pointer;
-  color: var(--white);
-  font-weight: 700;
-}
-
-.article-gallery img { display: block; }
-.article-gallery summary { list-style: none; }
-.article-gallery summary::-webkit-details-marker { display: none; }
-.article-gallery summary .icon { width: .75em; height: .75em; margin-right: .4em; }
-.article-gallery[open] summary .icon { transform: rotate(180deg); }
