@@ -183,7 +183,7 @@
   .cv-skill-logo { color: #333; }
 }
 
-.cv-event-content .cv-entry-list {
+.cv-panel .cv-entry-list {
   display: grid;
   gap: 12px;
   padding: 0;
