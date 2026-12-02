@@ -12,7 +12,7 @@ if (headings?.length) {
   contents.open = desktop.matches;
 
   const summary = document.createElement('summary');
-  summary.textContent = 'On this page';
+  summary.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> On this page';
 
   const navigation = document.createElement('nav');
   navigation.setAttribute('aria-label', 'Table of contents');

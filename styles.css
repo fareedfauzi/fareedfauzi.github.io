@@ -24,6 +24,14 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: currentColor;
+  vertical-align: -.125em;
+}
 a:focus-visible { outline: 2px solid var(--pale); outline-offset: 5px; }
 h1, h2, h3, p, figure { margin: 0; }
 .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
@@ -89,7 +97,7 @@ nav a:hover, .section-heading a:hover, footer a:hover { color: var(--white); }
   text-transform: uppercase;
 }
 
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--lavender); box-shadow: 0 0 14px var(--lavender); }
+.status-dot { width: 8px; height: 8px; color: var(--lavender); filter: drop-shadow(0 0 7px var(--lavender)); }
 h1 { margin-block: 16px 18px; font-size: clamp(3.15rem, 6.35vw, 6rem); line-height: 1.04; letter-spacing: -.062em; font-weight: 800; }
 h1 span { color: var(--pale); background: linear-gradient(145deg, #dfd4ff, var(--lavender)); background-clip: text; -webkit-text-fill-color: transparent; }
 .intro { max-width: 410px; color: var(--pale); font-size: 1.06rem; line-height: 1.75; }
@@ -129,9 +137,9 @@ h2 { font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.045em; }
 }
 .post-row:hover { background: rgb(90 59 140 / 22%); }
 .post-row h3 { margin-top: 6px; font-size: 1.07rem; line-height: 1.45; }
-.post-row > span { color: var(--pale); }
+.post-row > .icon { color: var(--pale); }
 .post-meta { color: var(--pale); font: 500 .72rem/1.6 var(--mono); }
-.post-meta span { padding-inline: .25em; }
+.meta-dot { width: .3em; height: .3em; margin-inline: .35em; vertical-align: .13em; }
 nav a[aria-current="page"] { color: var(--white); text-decoration: underline; text-underline-offset: 5px; }
 
 .reading { max-width: 840px; padding-block: clamp(40px, 8vw, 84px); }
@@ -197,11 +205,19 @@ nav a[aria-current="page"] { color: var(--white); text-decoration: underline; te
 }
 
 .post-contents summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
   padding: 12px 16px;
   cursor: pointer;
   font-size: .85rem;
   font-weight: 800;
 }
+
+.post-contents summary::-webkit-details-marker { display: none; }
+.post-contents summary .icon { width: .75em; height: .75em; }
+.post-contents[open] summary .icon { transform: rotate(180deg); }
 
 .post-contents nav {
   display: block;
