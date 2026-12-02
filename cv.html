@@ -6,45 +6,73 @@
   <meta name="theme-color" content="#0E0B1D">
   <meta name="robots" content="noindex">
   <meta name="description" content="Fareed Fauzi’s professional experience, research publications, and credentials.">
-  <title>CV | 0xFF</title>
+  <title>Fareed Fauzi | Research Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="stylesheet" href="/styles.css">
-  <script src="/post-contents.js" defer></script>
+  <link rel="stylesheet" href="/cv.css">
 </head>
-<body id="top">
+<body id="top" class="cv-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header wrap">
-    <a class="brand" href="/"><img class="brand-logo" src="/logo.png" width="40" height="40" alt=""> Fareed Fauzi</a>
-    <nav aria-label="Main navigation">
-      <a href="/#posts">Posts</a>
-      <a href="/archive.html">Archive</a>
-      <a href="/about.html">About</a>
-      <a class="profile-link" href="https://github.com/fareedfauzi"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#github"></use></svg> GitHub</a>
+  <header class="cv-header wrap">
+    <a class="cv-brand" href="#top"><img src="/logo.png" width="36" height="36" alt=""> 0xFF</a>
+    <nav aria-label="CV sections">
+      <a href="#work-experience">Experience</a>
+      <a href="#publications">Research</a>
+      <a href="#professional-certifications">Credentials</a>
+      <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-left"></use></svg> Blog</a>
     </nav>
   </header>
 
-  <main id="main" class="wrap reading">
-    <article class="reading-content">
-      <header class="article-header">
-        <p class="eyebrow">CV</p>
-        <h1>Fareed Fauzi</h1>
-        <p class="intro">Security researcher focused on malware reverse engineering, threat intelligence, and digital forensics and incident response.</p>
-      </header>
-
-      <div class="prose">
-        <p><a href="https://www.linkedin.com/in/fareedfauzi/">LinkedIn</a> · <a href="https://securelist.com/author/fareedradzi/">Securelist author profile</a> · <a href="https://notes.netbytesec.com/search?q=fareed">NetByteSec articles</a></p>
-        <h2 id="career-profile">Career profile</h2>
-        <p>SANS GREM-certified Malware Reverse Engineer, APT Intelligence and DFIR Specialist with more than 7 years of experience in investigating and analysing advanced cyber threats across government and enterprise sectors.</p>
+  <main id="main" class="wrap">
+    <section class="cv-hero" aria-labelledby="cv-name">
+      <div>
+        <p class="eyebrow"><span class="cv-status"></span> Security Researcher / Kaspersky GReAT</p>
+        <h1 id="cv-name">Fareed <span>Fauzi</span></h1>
+        <p class="cv-lead">I reverse engineer malware, investigate threat campaigns, and turn the findings into intelligence and detections.</p>
+        <div class="cv-actions">
+          <a class="cv-button cv-primary" href="#work-experience">View experience <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-right"></use></svg></a>
+          <a class="cv-button" href="https://www.linkedin.com/in/fareedfauzi/">LinkedIn</a>
+          <a class="cv-button" href="https://github.com/fareedfauzi"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#github"></use></svg> GitHub</a>
+        </div>
+      </div>
+      <div class="cv-console">
+        <div class="cv-console-top"><span aria-hidden="true"></span> research-profile</div>
+        <div class="cv-console-body">
+          <img src="/logo.png" width="96" height="96" alt="">
+          <dl>
+            <dt>Team</dt><dd>Global Research and Analysis Team</dd>
+            <dt>Focus</dt><dd>Malware / APT research / DFIR</dd>
+            <dt>Credentials</dt><dd>GIAC GREM / CRTP</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <dl class="cv-stats">
+      <div><dt>Years in security</dt><dd>7+</dd></div>
+      <div><dt>Career roles</dt><dd>3</dd></div>
+      <div><dt>Research publications</dt><dd>17</dd></div>
+      <div><dt>Certifications</dt><dd>5</dd></div>
+    </dl>
+    <section class="cv-section" aria-labelledby="career-profile">
+      <h2 id="career-profile">Profile</h2>
+      <div class="cv-panel prose"><p>SANS GREM-certified Malware Reverse Engineer, APT Intelligence and DFIR Specialist with more than 7 years of experience in investigating and analysing advanced cyber threats across government and enterprise sectors.</p>
         <p>Expert in malware reverse engineering, threat intelligence, threat hunting, detection engineering, and digital forensics.</p>
-        <p>Proven ability to analyze malware, produce intelligence, perform investigations, develop detection rules and DFIR playbooks, and deliver both technical reporting and executive-level threat briefings. Skilled in translating threat intelligence into actionable insights, mapping adversary TTPs (MITRE ATT&amp;CK), and executing tailored threat hunting across hybrid environments.</p>
-        <h2 id="work-experience">Work experience</h2>
-        <h3 id="kaspersky">Kaspersky</h3>
-        <p>Security Researcher (Global Research and Analysis Team, GReAT)</p>
+        <p>Proven ability to analyze malware, produce intelligence, perform investigations, develop detection rules and DFIR playbooks, and deliver both technical reporting and executive-level threat briefings. Skilled in translating threat intelligence into actionable insights, mapping adversary TTPs (MITRE ATT&amp;CK), and executing tailored threat hunting across hybrid environments.</p></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="work-experience">
+      <h2 id="work-experience">Work experience</h2>
+      <div class="cv-timeline">
+      <article class="cv-role cv-panel" id="kaspersky">
         <p class="post-meta">May 2024 – Present</p>
-        <ul>
+        <h3>Security Researcher (Global Research and Analysis Team, GReAT)</h3>
+        <p class="cv-company">Kaspersky</p>
+        <details class="cv-details" open>
+          <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Responsibilities</summary>
+          <div class="prose"><ul>
           <li>Produce threat intelligence analysis and technical reporting on APT, ransomware groups, and cybercriminal activities responsible for APAC region.</li>
           <li>Conduct APT hunting, incident investigation, and threat analysis to identify malicious activities, attacker methodologies, and IOCs.</li>
           <li>Perform malware reverse engineering on Windows and Linux malware, ransomware, loaders, backdoors, and malicious scripts to understand execution flow, persistence, evasion, and C2 mechanisms using tools such IDA Pro, Ghidra, and x32Dbg.</li>
@@ -54,18 +82,16 @@
           <li>Develop indicators of compromise (IOCs), YARA and SURICATA detection rules, and technical intelligence to support proactive threat hunting and cybersecurity operations.</li>
           <li>Assist law enforcement agencies and external stakeholders in cyber investigations, intelligence sharing, and technical analysis related to cyber threats and malicious activities.</li>
           <li>Share cybersecurity knowledge through technical talks, public presentations, training sessions, media interviews, and threat intelligence briefings.</li>
-        </ul>
-        <p><strong>Publications</strong></p>
-        <ul>
-          <li><a href="https://securelist.com/honeymyte-updates-coolclient-uses-browser-stealers-and-scripts/118664/">Securelist Blog on Mustang Panda APT Group</a></li>
-          <li><a href="https://securelist.com/tria-stealer-collects-sms-data-from-android-devices/115295/">Securelist Blog on Cybercriminal targeting Malaysian using APK phishing</a></li>
-          <li><a href="https://securelist.com/honeymyte-coolclient-driver-rootkit/121028/">Securelist Blog on Mustang Panda rootkit</a></li>
-          <li><a href="https://securelist.com/strikeshark-campaign/120326/">Securelist Blog on StrikeShark new APT group</a></li>
-        </ul>
-        <h3 id="netbytesec">NetByteSec</h3>
-        <p>Senior Security Analyst (DFIR and Malware Analyst)</p>
+        </ul></div>
+        </details>
+      </article>
+      <article class="cv-role cv-panel" id="netbytesec">
         <p class="post-meta">Sept. 2020 – April 2024</p>
-        <ul>
+        <h3>Senior Security Analyst (DFIR and Malware Analyst)</h3>
+        <p class="cv-company">NetByteSec</p>
+        <details class="cv-details" open>
+          <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Responsibilities</summary>
+          <div class="prose"><ul>
           <li>Performed technical malware analysis and reverse engineering on malware targeting Malaysia, and produced detailed threat intelligence reports.</li>
           <li>Conducted host and network forensics, log analysis, triage, and evidence collection for DFIR activities.</li>
           <li>Performed compromise assessments at client side.</li>
@@ -75,9 +101,35 @@
           <li>Conducted malware development and adversary emulation research for red-teaming, detection, and Cyber Drill simulation.</li>
           <li>Assisted offensive security teams in penetration testing activities, including attack simulation, payload analysis, and post- exploitation support.</li>
           <li>Delivered DFIR, malware analysis, and cybersecurity training sessions to clients, internal teams, and junior analysts through technical workshops, mentoring, and hands-on exercises.</li>
-        </ul>
-        <p><strong>Publications</strong></p>
-        <ul>
+        </ul></div>
+        </details>
+      </article>
+      <article class="cv-role cv-panel" id="pernec-integrated-network-system">
+        <p class="post-meta">Aug. 2019 – Aug. 2020</p>
+        <h3>Security Engineer &amp; Researcher</h3>
+        <p class="cv-company">Pernec Integrated Network System</p>
+        <details class="cv-details" open>
+          <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#chevron-down"></use></svg> Responsibilities</summary>
+          <div class="prose"><ul>
+          <li>Performed technical malware analysis and reverse engineering on Windows malware samples for clients, and presented technical findings and attack behaviours.</li>
+          <li>Conducted Level 2 incident analysis and threat investigation to identify suspicious activities and security incidents through endpoint and security monitoring alerts.</li>
+          <li>Provided technical support for malware containment, quarantine operations, and analysis of suspicious or malicious files reported by clients.</li>
+          <li>Researched new techniques and bypass methods against application whitelisting solutions to improve detection capabilities.</li>
+          <li>Conducted malware research and behavioural analysis to support detection enhancement for Cyseca endpoint protection.</li>
+        </ul></div>
+        </details>
+      </article>
+      </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="publications">
+      <h2 id="publications">Research publications</h2>
+      <div class="cv-grid"><div class="cv-panel prose"><h3>Kaspersky</h3><ul>
+          <li><a href="https://securelist.com/honeymyte-updates-coolclient-uses-browser-stealers-and-scripts/118664/">Securelist Blog on Mustang Panda APT Group</a></li>
+          <li><a href="https://securelist.com/tria-stealer-collects-sms-data-from-android-devices/115295/">Securelist Blog on Cybercriminal targeting Malaysian using APK phishing</a></li>
+          <li><a href="https://securelist.com/honeymyte-coolclient-driver-rootkit/121028/">Securelist Blog on Mustang Panda rootkit</a></li>
+          <li><a href="https://securelist.com/strikeshark-campaign/120326/">Securelist Blog on StrikeShark new APT group</a></li>
+        </ul></div><div class="cv-panel prose"><h3>NetByteSec</h3><ul>
           <li><a href="https://notes.netbytesec.com/2020/12/cape-sandbox-installation-from-0-to-hero.html">Malware sandbox setup and installation</a></li>
           <li><a href="https://notes.netbytesec.com/2021/01/2020-review-apt-leveraging-malicious.html">Threat intelligence report</a></li>
           <li><a href="https://notes.netbytesec.com/2021/01/solarwinds-attack-sunbursts-dll.html">Analysis of Supply chain attack SolarWinds</a></li>
@@ -91,62 +143,93 @@
           <li><a href="https://notes.netbytesec.com/2022/06/cve-2022-30190-aka-follina-msdt.html">Analysis of CVE-2022-30190</a></li>
           <li><a href="https://notes.netbytesec.com/2023/06/install-elastic-kibana.html">Detection Engineering blog</a></li>
           <li><a href="https://notes.netbytesec.com/2024/05/inside-sharppandas-malware-targeting.html">Analysis of APT SharpPanda</a></li>
-        </ul>
-        <h3 id="pernec-integrated-network-system">Pernec Integrated Network System</h3>
-        <p>Security Engineer &amp; Researcher</p>
-        <p class="post-meta">Aug. 2019 – Aug. 2020</p>
-        <ul>
-          <li>Performed technical malware analysis and reverse engineering on Windows malware samples for clients, and presented technical findings and attack behaviours.</li>
-          <li>Conducted Level 2 incident analysis and threat investigation to identify suspicious activities and security incidents through endpoint and security monitoring alerts.</li>
-          <li>Provided technical support for malware containment, quarantine operations, and analysis of suspicious or malicious files reported by clients.</li>
-          <li>Researched new techniques and bypass methods against application whitelisting solutions to improve detection capabilities.</li>
-          <li>Conducted malware research and behavioural analysis to support detection enhancement for Cyseca endpoint protection.</li>
-        </ul>
-        <h2 id="industry-knowledge-skills-and-technologies">Industry knowledge, skills, and technologies</h2>
-        <h3 id="malware-analysis-and-reverse-engineering">Malware Analysis and Reverse Engineering</h3>
-        <ul>
+        </ul></div></div>
+      <div class="cv-actions">
+        <a class="cv-button" href="https://securelist.com/author/fareedradzi/">Securelist author profile <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-right"></use></svg></a>
+        <a class="cv-button" href="https://notes.netbytesec.com/search?q=fareed">NetByteSec articles <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-right"></use></svg></a>
+      </div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="industry-knowledge-skills-and-technologies">
+      <h2 id="industry-knowledge-skills-and-technologies">Skills &amp; tools</h2>
+      <div class="cv-grid"><article class="cv-panel prose" aria-labelledby="malware-analysis-and-reverse-engineering"><h3 id="malware-analysis-and-reverse-engineering">Malware Analysis and Reverse Engineering</h3><ul>
           <li>Skilled in static and dynamic malware analysis, debugging, unpacking, and behavioural analysis of Windows malware and malicious scripts.</li>
           <li>Hands-on experience with IDA Pro, Ghidra, x32dbg/x64dbg, GDB, PE analysis tools, and other malware analysis tools.</li>
           <li>Experienced in analysing ransomware and APT implants, loaders, backdoors, persistence mechanisms, shellcode, and C2 behaviours.</li>
           <li>Strong understanding of Windows Internals, Windows API, process injection, persistence techniques, and malware evasion methods.</li>
-        </ul>
-        <h3 id="threat-intelligence">Threat Intelligence</h3>
-        <ul>
+        </ul></article>
+<article class="cv-panel prose" aria-labelledby="threat-intelligence"><h3 id="threat-intelligence">Threat Intelligence</h3><ul>
           <li>Experienced in technical threat intelligence analysis involving APT groups, ransomware operations, cybercrime activities, and attacker infrastructure tracking.</li>
           <li>Experienced in adversary TTP analysis, IOC development, threat attribution research, and translating intelligence into actionable detection and forensic insights.</li>
           <li>Familiar with MITRE ATT&amp;CK mapping, threat actor profiling, and malware ecosystem analysis.</li>
-        </ul>
-        <h3 id="digital-forensics-and-incident-response">Digital Forensics and Incident Response</h3>
-        <ul>
+        </ul></article>
+<article class="cv-panel prose" aria-labelledby="digital-forensics-and-incident-response"><h3 id="digital-forensics-and-incident-response">Digital Forensics and Incident Response</h3><ul>
           <li>Experienced in forensic investigation, memory analysis, endpoint triage, artifact analysis, and malware incident investigation.</li>
           <li>Experienced with FTK, EnCase, Autopsy, Volatility, Eric Zimmerman Tools, Redline, Google Rapid Response (GRR), Velociraptor, Wireshark, THOR Enterprise, Kaspersky Products and FireEye NX.</li>
           <li>Experienced in forensic evidence collection, compromise assessment, malware triage, and incident handling.</li>
-        </ul>
-        <h3 id="siem-detection-and-threat-hunting">SIEM, Detection and Threat Hunting</h3>
-        <ul>
+        </ul></article>
+<article class="cv-panel prose" aria-labelledby="siem-detection-and-threat-hunting"><h3 id="siem-detection-and-threat-hunting">SIEM, Detection and Threat Hunting</h3><ul>
           <li>Experienced in security monitoring, threat detection, threat hunting, and security event analysis using Splunk SIEM, YARA, and SIGMA.</li>
           <li>Familiar with EDR technologies, IOC-based detection, behavioural analysis, and detection engineering methodologies.</li>
-        </ul>
-        <h3 id="offensive-security-and-penetration-testing">Offensive Security and Penetration Testing</h3>
-        <ul>
+        </ul></article>
+<article class="cv-panel prose" aria-labelledby="offensive-security-and-penetration-testing"><h3 id="offensive-security-and-penetration-testing">Offensive Security and Penetration Testing</h3><ul>
           <li>Experienced in penetration testing, adversary emulation, malware development, Cyber Drill exercises, and red team support activities.</li>
           <li>Attended training and classes to learn penetration testing and red teaming to improve blue team technical skills.</li>
-        </ul>
-        <h3 id="programming-and-scripting">Programming and Scripting</h3>
-        <ul>
+        </ul></article>
+<article class="cv-panel prose" aria-labelledby="programming-and-scripting"><h3 id="programming-and-scripting">Programming and Scripting</h3><ul>
           <li>Working knowledge of Python, Java, C, C++, C#, Golang, Rust and PowerShell for malware analysis, scripting, automation, and security research purposes.</li>
           <li>HTML, CSS and JS for web development.</li>
-        </ul>
-        <h2 id="professional-certifications">Professional certifications</h2>
-        <ul>
+        </ul></article></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="professional-certifications">
+      <h2 id="professional-certifications">Professional certifications</h2>
+      <div class="cv-panel prose"><ul>
           <li>2019 CompTIA, Network+</li>
           <li>2021 SANS, GIAC Reverse Engineering Malware (GREM)</li>
           <li>2022 Splunk, Power-User Splunk</li>
           <li>2023 Splunk, Cyber Defend Analyst (CDA)</li>
           <li>2026 Altered Security, Certified Red Team Professional (CRTP)</li>
-        </ul>
-        <h2 id="training-attended">Training attended</h2>
-        <ul>
+        </ul></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="public-speaking">
+      <h2 id="public-speaking">Public speaking</h2>
+      <div class="cv-panel prose"><ul>
+          <li>2024 AI: Double Edge Sword in Cybersecurity RawSec, UIA</li>
+          <li>2024 AI: Double Edge Sword in Cybersecurity Kaspersky Academy Conf.</li>
+          <li>2024 Investigating Lateral Movement in DFIR APNIC 2024</li>
+          <li>2025 Panda in the Wire: HoneyMyte APT MY Hack</li>
+          <li>2025 Mustang Panda APT activities in SEA APNIC 2025</li>
+          <li>2026 From IOC to Intelligence with OSINT and AI ParallelPulse Conference</li>
+          <li>2026 Tracking APT and Cybercriminals with Digital Footprints RawSec Mini</li>
+        </ul></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="trainer-experience">
+      <h2 id="trainer-experience">Trainer experience</h2>
+      <div class="cv-panel prose"><ul>
+          <li>2020 Malware Analysis: Train the Trainer Politeknik Mersing, Johor</li>
+          <li>2021 Malware Analysis Politeknik Mersing, Johor</li>
+          <li>2021 Incident Response for First Responder (industry training)</li>
+          <li>2022 Incident Response for First Responder (industry training)</li>
+          <li>2023 CTF: Train the Trainer Politeknik Mersing, Johor</li>
+          <li>2023 SIEM Analysis and Threat Hunting (industry training)</li>
+          <li>2023 Windows DFIR for Beginner Malaysian Cybersecurity Camp 2023</li>
+          <li>2024 Asas Linux Forensics Training.my (Public participant)</li>
+          <li>2024 Windows Malware Analysis and Reverse Engineering Training.my (Public participant)</li>
+          <li>2024 Windows Malware Analysis and Reverse Engineering UITM</li>
+          <li>2024 IDA Pro Training UPNM</li>
+          <li>2025 Malware Analysis and Reverse Engineering 0day Training (Public participant)</li>
+          <li>2025 Malware Analysis and Reverse Engineering (government training)</li>
+          <li>2025 Threat Hunting for Beginner (government training)</li>
+          <li>2025 Managing Threat Hunting (government training)</li>
+        </ul></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="training-attended">
+      <h2 id="training-attended">Training attended</h2>
+      <div class="cv-panel prose"><ul>
           <li>2019 Training.my, Malware Analysis</li>
           <li>2019 Training.my, Reverse Engineering</li>
           <li>2018 Training.my, Intro to Reverse Engineering</li>
@@ -165,46 +248,27 @@
           <li>2026 Active Directory Red Team Specialist, CyberWarFare Labs</li>
           <li>2026 Malware Development Course, Maldev Academy</li>
           <li>2026 Red Team Professional, Altered Security</li>
-        </ul>
-        <h2 id="trainer-experience">Trainer experience</h2>
-        <ul>
-          <li>2020 Malware Analysis: Train the Trainer Politeknik Mersing, Johor</li>
-          <li>2021 Malware Analysis Politeknik Mersing, Johor</li>
-          <li>2021 Incident Response for First Responder (industry training)</li>
-          <li>2022 Incident Response for First Responder (industry training)</li>
-          <li>2023 CTF: Train the Trainer Politeknik Mersing, Johor</li>
-          <li>2023 SIEM Analysis and Threat Hunting (industry training)</li>
-          <li>2023 Windows DFIR for Beginner Malaysian Cybersecurity Camp 2023</li>
-          <li>2024 Asas Linux Forensics Training.my (Public participant)</li>
-          <li>2024 Windows Malware Analysis and Reverse Engineering Training.my (Public participant)</li>
-          <li>2024 Windows Malware Analysis and Reverse Engineering UITM</li>
-          <li>2024 IDA Pro Training UPNM</li>
-          <li>2025 Malware Analysis and Reverse Engineering 0day Training (Public participant)</li>
-          <li>2025 Malware Analysis and Reverse Engineering (government training)</li>
-          <li>2025 Threat Hunting for Beginner (government training)</li>
-          <li>2025 Managing Threat Hunting (government training)</li>
-        </ul>
-        <h2 id="public-speaking">Public speaking</h2>
-        <ul>
-          <li>2024 AI: Double Edge Sword in Cybersecurity RawSec, UIA</li>
-          <li>2024 AI: Double Edge Sword in Cybersecurity Kaspersky Academy Conf.</li>
-          <li>2024 Investigating Lateral Movement in DFIR APNIC 2024</li>
-          <li>2025 Panda in the Wire: HoneyMyte APT MY Hack</li>
-          <li>2025 Mustang Panda APT activities in SEA APNIC 2025</li>
-          <li>2026 From IOC to Intelligence with OSINT and AI ParallelPulse Conference</li>
-          <li>2026 Tracking APT and Cybercriminals with Digital Footprints RawSec Mini</li>
-        </ul>
-        <h2 id="languages">Languages</h2>
-        <ul>
+        </ul></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <div class="cv-panel prose"><p>Bachelor of Information Technology (Hons.) Networking Technology<br>
+          University of Islam Selangor<br>
+          2017 – 2020</p></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="languages">
+      <h2 id="languages">Languages</h2>
+      <div class="cv-panel prose"><ul>
           <li>Malay Speaking, Writing, and Reading</li>
           <li>English Speaking, Writing and Reading</li>
-        </ul>
-        <h2 id="education">Education</h2>
-        <p>Bachelor of Information Technology (Hons.) Networking Technology<br>
-          University of Islam Selangor<br>
-          2017 – 2020</p>
-        <h2 id="activities-and-achievements">Activities and achievements</h2>
-        <h3 id="international">International</h3>
+        </ul></div>
+    </section>
+
+    <section class="cv-section" aria-labelledby="activities-and-achievements">
+      <h2 id="activities-and-achievements">Activities and achievements</h2>
+      <div class="cv-panel prose"><h3 id="international">International</h3>
         <ul>
           <li>2019 10th Place, HackInTheBox GSEC Capture the Flag (ėdu Edition) Singapore</li>
           <li>2022 7th Place, Cybersea CTF 2022 Thailand</li>
@@ -224,11 +288,12 @@
           <li>2017 Participated, KPMG Cyber Technology Challenge Malaysia</li>
           <li>2016 Participated, KPMG Cyber Security Challenge Malaysia</li>
           <li>2016 Participated, i-Hack UiTM National Computer Forensic Competition Malaysia</li>
-        </ul>
-      </div>
-    </article>
+        </ul></div>
+    </section>
   </main>
-
-  <footer class="site-footer wrap"><span>Fareed Fauzi</span><a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-up"></use></svg></a></footer>
+  <footer class="cv-footer wrap">
+    <a href="/">0xFF Research Blog</a>
+    <a href="#top">Back to top <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-up"></use></svg></a>
+  </footer>
 </body>
 </html>
