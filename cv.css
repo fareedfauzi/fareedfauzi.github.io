@@ -182,3 +182,24 @@
   .cv-skill-list li { color: #222; }
   .cv-skill-logo { color: #333; }
 }
+
+.cv-event-content .cv-entry-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-entry {
+  display: grid;
+  gap: 3px;
+  line-height: 1.45;
+}
+
+.cv-entry strong { color: var(--white); }
+.cv-entry-organization { font-size: .82rem; }
+.cv-entry + .cv-entry { margin-top: 0; }
+
+@media print {
+  .cv-entry strong { color: #222; }
+}
