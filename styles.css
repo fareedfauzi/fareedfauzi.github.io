@@ -53,9 +53,9 @@ h1, h2, h3, p, figure { margin: 0; }
 nav { gap: 26px; }
 nav a, .section-heading a, .site-footer { color: var(--pale); font-size: .85rem; font-weight: 600; }
 nav a:hover, .section-heading a:hover, footer a:hover { color: var(--white); }
-.monogram, .profile-link { border: 1px solid var(--line); background: rgb(42 30 77 / 45%); border-radius: 10px; }
-.monogram { padding: 8px 10px; font: 600 .95rem var(--mono); }
-.monogram span { color: var(--lavender); }
+.profile-link { border: 1px solid var(--line); background: rgb(42 30 77 / 45%); border-radius: 10px; }
+.brand-logo { display: block; }
+.brand-logo { display: block; }
 .profile-link { padding: 9px 14px; }
 
 .hero {
