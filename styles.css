@@ -170,6 +170,8 @@ nav a[aria-current="page"] { color: var(--white); text-decoration: underline; te
 .prose p { margin-block: .9em; }
 .prose a { color: #ded4ff; text-decoration: underline; text-underline-offset: .2em; }
 .prose img { max-width: 100%; height: auto; border-radius: 8px; }
+.prose figure { margin-block: 1.25em; }
+.prose figcaption { margin-top: .35em; font-size: .85rem; }
 .prose pre, .prose table {
   display: block;
   max-width: 100%;
