@@ -258,3 +258,24 @@ nav a[aria-current="page"] { color: var(--white); text-decoration: underline; te
   .post-contents[open] { width: min(320px, calc(100vw - 32px)); }
   .reading:has(.has-contents) { padding-bottom: 76px; }
 }
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  body { isolation: isolate; }
+
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: min(48rem, 100vw);
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: radial-gradient(circle closest-side, rgb(139 124 199 / 21%), rgb(90 59 140 / 12%) 46%, transparent 100%);
+    transform: translate3d(calc(var(--cursor-glow-x, 0px) - 50%), calc(var(--cursor-glow-y, 0px) - 50%), 0);
+    opacity: 0;
+    transition: opacity 180ms ease-out;
+  }
+
+  body.cursor-glow-visible::before { opacity: 1; }
+}
