@@ -267,7 +267,7 @@ body::before {
   z-index: -1;
   top: 0;
   left: 0;
-  width: min(40rem, 110vw);
+  width: min(36rem, 99vw);
   aspect-ratio: 1;
   pointer-events: none;
   background: radial-gradient(circle closest-side, rgb(177 145 255 / 42%), rgb(112 70 206 / 24%) 38%, transparent 100%);
