@@ -1,4 +1,3 @@
-const glowPreference = window.matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)');
 const pageBody = document.body;
 let glowFrame = 0;
 let cursorX = 0;
@@ -11,7 +10,7 @@ function hideGlow() {
 }
 
 function followCursor(event) {
-  if (!glowPreference.matches || event.pointerType !== 'mouse') return;
+  if (event.pointerType !== 'mouse') return;
 
   cursorX = event.clientX;
   cursorY = event.clientY;
@@ -28,4 +27,3 @@ function followCursor(event) {
 window.addEventListener('pointermove', followCursor, { passive: true });
 document.documentElement.addEventListener('pointerleave', hideGlow);
 window.addEventListener('blur', hideGlow);
-glowPreference.addEventListener('change', hideGlow);
