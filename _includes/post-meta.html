@@ -1,0 +1,7 @@
+<p class="post-meta">
+  <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: '%b %-d, %Y' }}</time>
+  {% for tag in include.post.tags %}
+    <svg class="icon meta-dot" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#circle"></use></svg>
+    {{ tag | replace: '-', ' ' | escape }}
+  {% endfor %}
+</p>

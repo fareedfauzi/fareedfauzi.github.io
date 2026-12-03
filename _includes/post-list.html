@@ -1,0 +1,13 @@
+<ul class="post-list">
+  {% for post in include.posts limit: include.limit %}
+    <li>
+      <a class="post-row" href="{{ post.url | relative_url }}">
+        <div>
+          {% include post-meta.html post=post %}
+          <h3>{{ post.title | escape }}</h3>
+        </div>
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-right"></use></svg>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

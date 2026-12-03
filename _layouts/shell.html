@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+{% include head.html %}</head>
+<body id="top"{% if page.body_class %} class="{{ page.body_class | escape }}"{% endif %}>
+  <a class="skip-link" href="#main">Skip to content</a>
+{{ content }}
+</body>
+</html>

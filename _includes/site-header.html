@@ -1,0 +1,9 @@
+<header class="site-header wrap">
+    <a class="brand" href="/"><img class="brand-logo" src="{{ '/logo.png' | relative_url }}" width="40" height="40" alt=""> Fareed Fauzi</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ '/#posts' | relative_url }}">Posts</a>
+      <a href="{{ '/archive.html' | relative_url }}"{% if page.url == "/archive.html" %} aria-current="page"{% endif %}>Archive</a>
+      <a href="{{ '/about.html' | relative_url }}"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>About</a>
+      <a class="profile-link" href="https://github.com/fareedfauzi"><svg class="icon" aria-hidden="true" focusable="false"><use href="{{ '/assets/icons/fontawesome.svg#github' | relative_url }}"></use></svg> GitHub</a>
+    </nav>
+  </header>

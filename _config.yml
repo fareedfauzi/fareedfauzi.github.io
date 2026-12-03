@@ -1,0 +1,20 @@
+title: "0xFF"
+description: Fareed Fauzi’s research blog on malware analysis, reverse engineering, and security research.
+url: https://fareedfauzi.github.io
+timezone: Etc/UTC
+permalink: /:year/:month/:day/:title.html
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

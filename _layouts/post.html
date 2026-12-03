@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<main id="main" class="wrap reading">
+  <article class="reading-content">
+    <a class="back-link" href="{{ '/archive.html' | relative_url }}"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/fontawesome.svg#arrow-left"></use></svg> Archive</a>
+    <header class="article-header">
+      {% include post-meta.html post=page %}
+      <h1>{{ page.title | escape }}</h1>
+    </header>
+    <div class="prose">
+      {{ content | replace: '<img ', '<img loading="lazy" ' }}
+    </div>
+  </article>
+</main>
